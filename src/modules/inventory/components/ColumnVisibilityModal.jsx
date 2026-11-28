@@ -64,11 +64,11 @@ export function ColumnVisibilityModal({
           <div className="text-xs text-neutralText-muted">
             <span className="font-semibold text-graphite-900">{selectedKeys.length}</span> de {ALL_KEYS.length} columnas visibles
           </div>
-          <div className="flex items-center gap-2">
-            <Button variant="outline" size="sm" onClick={onClose}>
+          <div className="flex items-center gap-2.5">
+            <Button variant="outline" size="md" onClick={onClose}>
               Cancelar
             </Button>
-            <Button variant="primary" size="sm" onClick={handleSave}>
+            <Button variant="primary" size="md" onClick={handleSave}>
               Aplicar Cambios
             </Button>
           </div>

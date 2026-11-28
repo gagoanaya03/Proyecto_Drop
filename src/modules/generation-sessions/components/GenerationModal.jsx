@@ -148,12 +148,12 @@ export function GenerationModal({
       maxWidth="max-w-4xl"
       footer={
         <>
-          <Button variant="secondary" size="sm" onClick={onClose}>
+          <Button variant="secondary" size="md" onClick={onClose}>
             Cancelar
           </Button>
           <Button
             variant="primary"
-            size="sm"
+            size="md"
             icon={Sparkles}
             onClick={handleConfirm}
             disabled={preview.generatedRows.length === 0}

@@ -57,9 +57,9 @@ export function Modal({
           {children}
         </div>
 
-        {/* Footer */}
+        {/* Footer con holgura para evitar que los botones queden pegados al borde inferior */}
         {footer && (
-          <div className="px-7 py-4.5 border-t border-border/80 bg-surface-subtle/50 flex items-center justify-end gap-3">
+          <div className="px-8 pt-5 pb-7 border-t border-border/80 bg-surface-subtle/50 flex items-center justify-end gap-3.5 shrink-0">
             {footer}
           </div>
         )}

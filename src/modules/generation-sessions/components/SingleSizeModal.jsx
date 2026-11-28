@@ -85,12 +85,12 @@ export function SingleSizeModal({
       maxWidth="max-w-lg"
       footer={
         <>
-          <Button variant="secondary" size="sm" onClick={onClose}>
+          <Button variant="secondary" size="md" onClick={onClose}>
             Cancelar
           </Button>
           <Button
             variant="primary"
-            size="sm"
+            size="md"
             icon={PlusCircle}
             onClick={handleConfirm}
             disabled={!tallaInput.trim()}

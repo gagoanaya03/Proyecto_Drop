@@ -27,12 +27,12 @@ export function ConfirmDialog({
       maxWidth="max-w-md"
       footer={
         <>
-          <Button variant="secondary" size="sm" onClick={onClose}>
+          <Button variant="secondary" size="md" onClick={onClose}>
             {cancelText}
           </Button>
           <Button
             variant={isDanger ? 'danger' : 'primary'}
-            size="sm"
+            size="md"
             icon={isDanger ? Trash2 : RotateCcw}
             onClick={() => {
               onConfirm();
