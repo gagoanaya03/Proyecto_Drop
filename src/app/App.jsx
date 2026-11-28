@@ -24,6 +24,8 @@ import {
   formatProductCode 
 } from '../modules/size-engine/services/codeGenerator.js';
 import { db } from '../database/db';
+import { Button } from '../components/ui/Button';
+import { EmptyState } from '../components/ui/EmptyState';
 import { 
   saveActiveSessionBackup, 
   getActiveSessionBackup, 
@@ -710,31 +712,31 @@ function InventoryApp() {
                     />
                   )}
 
-                  <div className="w-16 h-16 rounded-2xl bg-surface border border-border flex items-center justify-center text-graphite-700 shadow-xs mb-4">
-                    <span className="text-2xl font-bold font-mono">18</span>
-                  </div>
-                  <h3 className="text-base font-semibold text-graphite-900">
-                    Carga o Inicializa tu Plantilla de Inventario
-                  </h3>
-                  <p className="text-xs text-neutralText-secondary max-w-md mt-1 mb-6">
-                    Soporta plantillas con datos previos, archivos con 1 sola fila modelo o plantillas en blanco. Valida automáticamente las 18 columnas oficiales.
-                  </p>
-                  <div className="flex items-center flex-wrap justify-center gap-3">
-                    <button
-                      onClick={handleStartWithSingleRow}
-                      className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold bg-surface border border-border text-graphite-900 rounded-lg hover:bg-graphite-50 transition-all active:scale-[0.98] shadow-xs"
-                    >
-                      <FilePlus2 className="w-4 h-4 text-graphite-600" />
-                      Empezar con 1 Fila Modelo
-                    </button>
-                    <button
-                      onClick={() => document.getElementById('toolbar-file-input')?.click()}
-                      className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold bg-graphite-900 text-white rounded-lg hover:bg-graphite-800 transition-all active:scale-[0.98] shadow-xs"
-                    >
-                      <Upload className="w-4 h-4" />
-                      Cargar mi Archivo Excel (.xlsx)
-                    </button>
-                  </div>
+                  <EmptyState
+                    badgeText="18"
+                    title="Carga o Inicializa tu Plantilla de Inventario"
+                    description="Soporta plantillas con datos previos, archivos con 1 sola fila modelo o plantillas en blanco. Valida automáticamente las 18 columnas oficiales de catálogo."
+                    actions={
+                      <>
+                        <Button
+                          variant="secondary"
+                          size="md"
+                          icon={FilePlus2}
+                          onClick={handleStartWithSingleRow}
+                        >
+                          Empezar con 1 Fila Modelo
+                        </Button>
+                        <Button
+                          variant="primary"
+                          size="md"
+                          icon={Upload}
+                          onClick={() => document.getElementById('toolbar-file-input')?.click()}
+                        >
+                          Cargar mi Archivo Excel (.xlsx)
+                        </Button>
+                      </>
+                    }
+                  />
                 </div>
               ) : (
                 <DataTable
