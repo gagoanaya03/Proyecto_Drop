@@ -6,7 +6,6 @@ import {
   RotateCcw, 
   Search, 
   Plus,
-  FileCheck2,
   FilePlus2,
   Columns3
 } from 'lucide-react';

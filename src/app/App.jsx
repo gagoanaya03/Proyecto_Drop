@@ -24,7 +24,7 @@ import {
   formatProductCode 
 } from '../modules/size-engine/services/codeGenerator.js';
 import { db } from '../database/db';
-import { FilePlus2, Upload, FileCheck2 } from 'lucide-react';
+import { FilePlus2, Upload } from 'lucide-react';
 
 const STORAGE_KEY_COLUMNS = 'inventory_generator_visible_columns_v1';
 
@@ -301,28 +301,22 @@ function InventoryApp() {
     }
   }
 
-  // Eliminar fila con diálogo estilizado
+  // Eliminar registro directamente (sin modal de confirmación invasivo ni spam de alertas)
   function handleDeleteRow(rowToDelete) {
-    setConfirmDialog({
-      isOpen: true,
-      title: 'Eliminar Registro',
-      message: `¿Estás seguro de que deseas eliminar permanentemente el producto ${rowToDelete.Codigo} (${rowToDelete.Descripcion || ''}) del inventario?`,
-      confirmText: 'Eliminar Registro',
-      onConfirm: () => {
-        setRows(prev => prev.filter(r => r.Codigo !== rowToDelete.Codigo));
-
-        if (selectedModelRow && selectedModelRow.Codigo === rowToDelete.Codigo) {
-          const remaining = rows.filter(r => r.Codigo !== rowToDelete.Codigo);
-          setSelectedModelRow(remaining.length > 0 ? remaining[remaining.length - 1] : null);
-        }
-
-        addToast({
-          type: 'info',
-          title: 'Registro Eliminado',
-          message: `El código ${rowToDelete.Codigo} fue removido del inventario.`
-        });
+    setRows(prev => {
+      const filtered = prev.filter(r => r.Codigo !== rowToDelete.Codigo);
+      if (selectedModelRow && selectedModelRow.Codigo === rowToDelete.Codigo) {
+        setSelectedModelRow(filtered.length > 0 ? filtered[filtered.length - 1] : null);
       }
+      return filtered;
     });
+
+    // Indicador sutil de guardado en Topbar, sin alertas ruidosas que se amontonan
+    setSaveStatus('saved');
+    if (saveTimeoutRef.current) clearTimeout(saveTimeoutRef.current);
+    saveTimeoutRef.current = setTimeout(() => {
+      setSaveStatus(null);
+    }, 2000);
   }
 
   // Edición directa de celda (in-place)

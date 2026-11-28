@@ -1,5 +1,5 @@
 import React from 'react';
-import { Settings, Database, RefreshCw, ShieldCheck } from 'lucide-react';
+import { Database, RefreshCw, ShieldCheck } from 'lucide-react';
 import { Button } from '../../../components/ui/Button';
 
 export function SettingsView({ onClearSession, onResetDatabase }) {

@@ -1,5 +1,5 @@
 import React from 'react';
-import { History, RotateCcw, CheckCircle2, Clock } from 'lucide-react';
+import { History, RotateCcw, Clock } from 'lucide-react';
 import { Button } from '../../../components/ui/Button';
 import { Badge } from '../../../components/ui/Badge';
 

@@ -72,9 +72,9 @@ export const DEFAULT_SIZE_PROFILES = {
   },
   HOMBRE: {
     id: 'HOMBRE',
-    name: 'Hombre (40 - 45)',
+    name: 'Hombre (40 - 44)',
     categoryExport: 'HOMBRE',
-    sizes: ['40', '40.5', '41', '42', '42.5', '43', '44', '44.5', '45']
+    sizes: ['40', '40.5', '41', '42', '42.5', '43', '44']
   },
   NINO: {
     id: 'NINO',
@@ -104,9 +104,9 @@ export const DEFAULT_SIZE_PROFILES = {
   },
   JORDAN_HOMBRE: {
     id: 'JORDAN_HOMBRE',
-    name: 'Hombre (40 - 45)',
+    name: 'Hombre (40 - 44)',
     categoryExport: 'HOMBRE',
-    sizes: ['40', '40.5', '41', '42', '42.5', '43', '44', '44.5', '45']
+    sizes: ['40', '40.5', '41', '42', '42.5', '43', '44']
   },
   JORDAN_UNISEX: {
     id: 'JORDAN_UNISEX',

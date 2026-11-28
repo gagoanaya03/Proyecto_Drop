@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Modal } from '../../../components/ui/Modal';
 import { Button } from '../../../components/ui/Button';
 import { EXCEL_COLUMNS } from '../../../shared/constants/excelColumns';
-import { Columns3, Check, CheckSquare, Square, Eye, RotateCcw, Sparkles, Info } from 'lucide-react';
+import { Check, CheckSquare, RotateCcw, Sparkles, Info } from 'lucide-react';
 import { cn } from '../../../shared/utils/classNames';
 
 const VARIABLE_KEYS = EXCEL_COLUMNS.filter(c => c.isVariable).map(c => c.key);

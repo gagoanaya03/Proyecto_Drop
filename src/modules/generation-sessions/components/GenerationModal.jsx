@@ -3,14 +3,14 @@ import { Modal } from '../../../components/ui/Modal';
 import { Button } from '../../../components/ui/Button';
 import { Input } from '../../../components/ui/Input';
 import { Select } from '../../../components/ui/Select';
-import { DEFAULT_SIZE_PROFILES, generateSizeRange, compareSizes } from '../../../shared/constants/sizeRanges.js';
+import { DEFAULT_SIZE_PROFILES, generateSizeRange } from '../../../shared/constants/sizeRanges.js';
 import { CATEGORY_OPTIONS } from '../../../shared/constants/brands.js';
 import { 
   parseDescription, 
   getExistingSizesForProduct, 
   generateSizeRows 
 } from '../../size-engine/services/sizeGenerator.js';
-import { Sparkles, AlertCircle, CheckCircle2, ArrowRight } from 'lucide-react';
+import { Sparkles, CheckCircle2, Trash2, RotateCcw } from 'lucide-react';
 
 export function GenerationModal({
   isOpen,
@@ -30,6 +30,7 @@ export function GenerationModal({
   const [customCodigoFabrica, setCustomCodigoFabrica] = useState('');
   const [customModeloBase, setCustomModeloBase] = useState('');
   const [customCategoria, setCustomCategoria] = useState('');
+  const [excludedSizes, setExcludedSizes] = useState([]);
 
   // Sincronizar datos del modelo cuando se abre
   const parsedModel = useMemo(() => {
@@ -60,8 +61,14 @@ export function GenerationModal({
       setCustomCodigoFabrica('');
       setCustomModeloBase('');
       setCustomCategoria('');
+      setExcludedSizes([]);
     }
   }, [modelRow, isOpen]);
+
+  // Si cambia el perfil o el modo de continuidad, reiniciar exclusiones
+  useEffect(() => {
+    setExcludedSizes([]);
+  }, [profileKey, continueFromCurrent]);
 
   const existingSizes = useMemo(() => {
     if (!modelRow) return [];
@@ -69,14 +76,25 @@ export function GenerationModal({
     return getExistingSizesForProduct(allRows, cf, modelRow.MarcaDescripcion);
   }, [modelRow, allRows, customCodigoFabrica, parsedModel]);
 
-  // Lista de tallas deseadas según el perfil
+  // Lista de tallas deseadas según el perfil (excluyendo las descartadas por el usuario)
   const targetSizes = useMemo(() => {
+    let raw = [];
     if (profileKey === 'CUSTOM') {
-      return generateSizeRange(customStart, customEnd, customStep);
+      raw = generateSizeRange(customStart, customEnd, customStep);
+    } else {
+      const prof = DEFAULT_SIZE_PROFILES[profileKey];
+      raw = prof ? prof.sizes : [];
     }
-    const prof = DEFAULT_SIZE_PROFILES[profileKey];
-    return prof ? prof.sizes : [];
-  }, [profileKey, customStart, customEnd, customStep]);
+
+    if (excludedSizes.length > 0) {
+      return raw.filter(s => !excludedSizes.includes(s));
+    }
+    return raw;
+  }, [profileKey, customStart, customEnd, customStep, excludedSizes]);
+
+  const handleRemoveSize = (talla) => {
+    setExcludedSizes(prev => [...prev, talla]);
+  };
 
   // Previsualización de generación en tiempo real
   const preview = useMemo(() => {
@@ -249,7 +267,7 @@ export function GenerationModal({
               onChange={(e) => setProfileKey(e.target.value)}
               options={[
                 { value: 'DAMA', label: 'Dama (35.5 - 40)' },
-                { value: 'HOMBRE', label: 'Hombre (40 - 45)' },
+                { value: 'HOMBRE', label: 'Hombre (40 - 44)' },
                 { value: 'NINO', label: 'Niño / Kid (18.5 - 35)' },
                 { value: 'UNISEX', label: 'Unisex General (35.5 - 45)' },
                 { value: 'ADIDAS_ESCALA', label: 'Adidas Oficial (con 1/3, 2/3, 1/2)' },
@@ -310,7 +328,7 @@ export function GenerationModal({
         {/* Tarjeta 3: Resumen y Vista Previa de Filas */}
         <div className="space-y-2.5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl bg-surface-subtle border border-border/80">
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 flex-wrap">
               <div className="flex items-center gap-1.5 font-semibold text-graphite-950">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                 <span>{preview.generatedRows.length} nuevas tallas a insertar</span>
@@ -319,6 +337,17 @@ export function GenerationModal({
                 <span className="text-[11px] text-neutralText-secondary">
                   ({preview.omittedSizes.length} omitidas por duplicidad o cubiertas)
                 </span>
+              )}
+              {excludedSizes.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setExcludedSizes([])}
+                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-graphite-700 hover:text-graphite-950 underline transition-colors"
+                  title="Volver a incluir todas las tallas descartadas"
+                >
+                  <RotateCcw className="w-3 h-3 text-graphite-600" />
+                  Restablecer {excludedSizes.length} descartada(s)
+                </button>
               )}
             </div>
             {preview.generatedRows.length > 0 && (
@@ -340,12 +369,13 @@ export function GenerationModal({
                     <th className="py-2 px-3">Categoría</th>
                     <th className="py-2 px-3">Almacén</th>
                     <th className="py-2 px-3 text-right">Talla</th>
+                    <th className="py-2 px-2.5 text-center w-12">Quitar</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border/60 font-mono text-[11px] bg-surface">
                   {preview.generatedRows.length === 0 ? (
                     <tr>
-                      <td colSpan={6} className="py-8 text-center text-neutralText-muted">
+                      <td colSpan={7} className="py-8 text-center text-neutralText-muted">
                         No hay nuevas tallas para generar a partir de la talla actual {parsedModel.talla || ''}.
                       </td>
                     </tr>
@@ -358,6 +388,16 @@ export function GenerationModal({
                         <td className="py-1.5 px-3 text-neutralText-secondary">{r.CategoriaProductoDescripcion}</td>
                         <td className="py-1.5 px-3 text-neutralText-secondary">{r.AlmacenCodigo}</td>
                         <td className="py-1.5 px-3 text-right font-bold text-graphite-950">{r._talla}</td>
+                        <td className="py-1.5 px-2.5 text-center">
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveSize(r._talla)}
+                            className="p-1 rounded text-neutralText-muted hover:text-red-700 hover:bg-red-50 transition-colors active:scale-90"
+                            title={`Descartar talla ${r._talla} de esta generación`}
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        </td>
                       </tr>
                     ))
                   )}

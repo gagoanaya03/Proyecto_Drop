@@ -3,7 +3,6 @@ import { Modal } from '../../../components/ui/Modal';
 import { Button } from '../../../components/ui/Button';
 import { Input } from '../../../components/ui/Input';
 import { Select } from '../../../components/ui/Select';
-import { EXCEL_COLUMNS } from '../../../shared/constants/excelColumns.js';
 import { BRAND_OPTIONS, CATEGORY_OPTIONS } from '../../../shared/constants/brands.js';
 import { Save, Plus, AlertCircle } from 'lucide-react';
 

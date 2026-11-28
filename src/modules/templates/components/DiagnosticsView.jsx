@@ -1,6 +1,6 @@
 import React from 'react';
 import { EXCEL_COLUMNS } from '../../../shared/constants/excelColumns';
-import { CheckCircle2, AlertCircle, FileSpreadsheet, Hash, Layers } from 'lucide-react';
+import { CheckCircle2, FileSpreadsheet, Hash, Layers } from 'lucide-react';
 import { Badge } from '../../../components/ui/Badge';
 
 export function DiagnosticsView({ diagnostic, totalRows }) {
