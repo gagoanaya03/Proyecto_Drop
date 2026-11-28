@@ -26,19 +26,19 @@ export function SettingsView({
         </p>
       </div>
 
-      <div className="bg-surface border border-border rounded-xl shadow-xs divide-y divide-border text-xs">
+      <div className="bg-surface border border-border/90 rounded-2xl shadow-xs divide-y divide-border/80 text-xs">
         {/* Copia de Seguridad de Sesión */}
         <div className="p-5 flex items-center justify-between flex-wrap gap-4">
           <div className="space-y-1 max-w-lg">
-            <div className="font-semibold text-graphite-900 flex items-center gap-2">
-              <HardDrive className="w-4 h-4 text-amber-600" />
+            <div className="font-semibold text-graphite-950 flex items-center gap-2">
+              <HardDrive className="w-4 h-4 text-graphite-700" />
               <span>Copia de Seguridad de Sesión (Memoria Local)</span>
             </div>
             <p className="text-neutralText-secondary leading-relaxed">
               Respaldo automático de tu trabajo en IndexedDB para que nunca pierdas datos si la página se refresca o se cierra.
             </p>
             {activeBackup ? (
-              <div className="text-[11px] text-graphite-700 font-mono pt-1">
+              <div className="text-[11px] text-graphite-800 font-mono pt-1">
                 Estado: <span className="font-semibold text-emerald-700">Guardada</span> &bull; {activeBackup.rowCount} registros &bull; {activeBackup.filename} &bull; Ocupa {backupSize}
               </div>
             ) : (
@@ -51,7 +51,7 @@ export function SettingsView({
           <div className="flex items-center gap-2">
             {activeBackup && onRestoreBackup && (
               <Button
-                variant="outline"
+                variant="primary"
                 size="sm"
                 icon={RotateCcw}
                 onClick={onRestoreBackup}
@@ -61,12 +61,11 @@ export function SettingsView({
               </Button>
             )}
             <Button
-              variant={activeBackup ? 'outline' : 'subtle'}
+              variant={activeBackup ? 'danger-soft' : 'subtle'}
               size="sm"
               icon={Trash2}
               onClick={onClearBackup}
               disabled={!activeBackup}
-              className={activeBackup ? 'text-red-700 hover:text-red-800 border-red-200' : ''}
               title="Borrar copia de seguridad para liberar memoria local"
             >
               Liberar Memoria

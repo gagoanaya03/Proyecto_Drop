@@ -25,12 +25,12 @@ export function DiagnosticsView({ diagnostic, totalRows }) {
 
       {/* Cards de Métricas Principales */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div className="p-4 bg-surface border border-border rounded-xl shadow-xs">
-          <div className="flex items-center justify-between text-neutralText-muted text-xs mb-1">
-            <span>Archivo</span>
+        <div className="p-4.5 bg-surface border border-border/80 rounded-2xl shadow-2xs hover:border-graphite-300 transition-colors">
+          <div className="flex items-center justify-between text-neutralText-muted text-xs mb-1.5">
+            <span className="font-medium">Archivo</span>
             <FileSpreadsheet className="w-4 h-4 text-graphite-600" />
           </div>
-          <div className="text-sm font-semibold text-graphite-900 truncate" title={diagnostic.filename}>
+          <div className="text-sm font-bold text-graphite-950 truncate" title={diagnostic.filename}>
             {diagnostic.filename}
           </div>
           <div className="text-[11px] text-neutralText-muted mt-1 font-mono">
@@ -38,12 +38,12 @@ export function DiagnosticsView({ diagnostic, totalRows }) {
           </div>
         </div>
 
-        <div className="p-4 bg-surface border border-border rounded-xl shadow-xs">
-          <div className="flex items-center justify-between text-neutralText-muted text-xs mb-1">
-            <span>Registros de Datos</span>
+        <div className="p-4.5 bg-surface border border-border/80 rounded-2xl shadow-2xs hover:border-graphite-300 transition-colors">
+          <div className="flex items-center justify-between text-neutralText-muted text-xs mb-1.5">
+            <span className="font-medium">Registros de Datos</span>
             <Layers className="w-4 h-4 text-graphite-600" />
           </div>
-          <div className="text-xl font-bold text-graphite-900 font-mono">
+          <div className="text-xl font-bold text-graphite-950 font-mono">
             {totalRows}
           </div>
           <div className="text-[11px] text-neutralText-muted mt-1">
@@ -51,12 +51,12 @@ export function DiagnosticsView({ diagnostic, totalRows }) {
           </div>
         </div>
 
-        <div className="p-4 bg-surface border border-border rounded-xl shadow-xs">
-          <div className="flex items-center justify-between text-neutralText-muted text-xs mb-1">
-            <span>Último Código</span>
+        <div className="p-4.5 bg-surface border border-border/80 rounded-2xl shadow-2xs hover:border-graphite-300 transition-colors">
+          <div className="flex items-center justify-between text-neutralText-muted text-xs mb-1.5">
+            <span className="font-medium">Último Código</span>
             <Hash className="w-4 h-4 text-graphite-600" />
           </div>
-          <div className="text-xl font-bold text-graphite-900 font-mono">
+          <div className="text-xl font-bold text-graphite-950 font-mono">
             {diagnostic.lastCodigo}
           </div>
           <div className="text-[11px] text-neutralText-muted mt-1">
@@ -64,12 +64,12 @@ export function DiagnosticsView({ diagnostic, totalRows }) {
           </div>
         </div>
 
-        <div className="p-4 bg-surface border border-border rounded-xl shadow-xs">
-          <div className="flex items-center justify-between text-neutralText-muted text-xs mb-1">
-            <span>Código de Almacén</span>
+        <div className="p-4.5 bg-surface border border-border/80 rounded-2xl shadow-2xs hover:border-graphite-300 transition-colors">
+          <div className="flex items-center justify-between text-neutralText-muted text-xs mb-1.5">
+            <span className="font-medium">Código de Almacén</span>
             <Hash className="w-4 h-4 text-graphite-600" />
           </div>
-          <div className="text-xl font-bold text-graphite-900 font-mono">
+          <div className="text-xl font-bold text-graphite-950 font-mono">
             {diagnostic.lastAlmacenCodigo}
           </div>
           <div className="text-[11px] text-neutralText-muted mt-1">

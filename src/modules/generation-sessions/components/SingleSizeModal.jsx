@@ -103,8 +103,8 @@ export function SingleSizeModal({
       <div className="space-y-4.5 animate-fade-in text-xs">
         {/* Alerta estilizada si la talla ya existe */}
         {errorMessage && (
-          <div className="p-3 bg-amber-50 border border-amber-200 rounded-lg flex items-center gap-2.5 text-xs text-amber-800 shadow-2xs">
-            <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
+          <div className="p-3.5 bg-red-50 border border-red-200/90 rounded-xl flex items-center gap-2.5 text-xs text-red-800 shadow-2xs animate-fade-in">
+            <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
             <div className="font-medium">{errorMessage}</div>
           </div>
         )}

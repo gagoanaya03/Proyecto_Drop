@@ -31,35 +31,35 @@ export function Modal({
           maxWidth
         )}
       >
-        {/* Header */}
-        <div className="px-6 py-4.5 border-b border-border/70 flex items-center justify-between bg-surface">
-          <div>
-            <h3 className="text-base font-semibold text-graphite-950 tracking-tight">
+        {/* Header con espaciado amplio y elegante */}
+        <div className="px-7 pt-6 pb-5 border-b border-border/80 flex items-start justify-between gap-6 bg-surface">
+          <div className="space-y-1.5 pr-2 min-w-0">
+            <h3 className="text-base font-bold text-graphite-950 tracking-tight leading-snug">
               {title}
             </h3>
             {subtitle && (
-              <p className="text-xs text-neutralText-secondary mt-0.5 font-normal">
+              <p className="text-xs text-neutralText-secondary leading-relaxed font-normal">
                 {subtitle}
               </p>
             )}
           </div>
           <button
             onClick={onClose}
-            className="text-neutralText-muted hover:text-graphite-900 p-1.5 rounded-lg hover:bg-graphite-100 transition-colors active:scale-95"
+            className="text-neutralText-muted hover:text-graphite-950 p-2 rounded-xl hover:bg-graphite-100 transition-all active:scale-95 shrink-0 -mr-1 -mt-1"
             title="Cerrar (Esc)"
           >
-            <X className="w-4 h-4" />
+            <X className="w-4.5 h-4.5" />
           </button>
         </div>
 
-        {/* Body */}
-        <div className="px-6 py-5 overflow-y-auto flex-1 text-sm text-neutralText-primary">
+        {/* Body con padding generoso */}
+        <div className="px-7 py-6 overflow-y-auto flex-1 text-sm text-neutralText-primary">
           {children}
         </div>
 
         {/* Footer */}
         {footer && (
-          <div className="px-6 py-3.5 border-t border-border/70 bg-surface-subtle/80 flex items-center justify-end gap-2.5">
+          <div className="px-7 py-4.5 border-t border-border/80 bg-surface-subtle/50 flex items-center justify-end gap-3">
             {footer}
           </div>
         )}
