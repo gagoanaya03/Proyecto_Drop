@@ -47,8 +47,8 @@ export function ToastProvider({ children }) {
   return (
     <ToastContext.Provider value={{ addToast, removeToast }}>
       {children}
-      {/* Toast Container */}
-      <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none">
+      {/* Toast Container: Ubicado en la esquina superior derecha y con z-index alto para no superponer modales ni botones inferiores */}
+      <div className="fixed top-5 right-5 z-[9999] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none">
         {toasts.map(toast => {
           const isSuccess = toast.type === 'success';
           const isError = toast.type === 'error';
@@ -57,10 +57,10 @@ export function ToastProvider({ children }) {
             <div
               key={toast.id}
               className={cn(
-                'pointer-events-auto flex items-start gap-3 p-3 rounded-xl border shadow-xl bg-surface/95 backdrop-blur-sm animate-slide-up transition-all duration-200',
-                isSuccess && 'border-emerald-200/90 shadow-emerald-950/10 bg-emerald-50/25',
-                isError && 'border-red-200/90 shadow-red-950/10 bg-red-50/25',
-                !isSuccess && !isError && 'border-border/90 shadow-graphite-950/10'
+                'pointer-events-auto flex items-start gap-3 p-3.5 rounded-xl border shadow-lg bg-white animate-slide-down transition-all duration-200 select-none',
+                isSuccess && 'border-emerald-300 shadow-emerald-950/10',
+                isError && 'border-red-300 shadow-red-950/10',
+                !isSuccess && !isError && 'border-border shadow-graphite-950/10'
               )}
             >
               <div className="shrink-0 mt-0.5">

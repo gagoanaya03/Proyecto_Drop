@@ -13,11 +13,18 @@ export function Banner({
   className = ''
 }) {
   const styles = {
+    neutral: {
+      container: 'bg-white border-border shadow-xs text-graphite-950',
+      iconBox: 'bg-graphite-100 text-graphite-900 border border-border/80 shadow-2xs',
+      badge: 'bg-graphite-100 text-graphite-800 border-graphite-200/80',
+      divider: 'border-border/60',
+      DefaultIcon: ShieldAlert
+    },
     warning: {
-      container: 'bg-gradient-to-b from-amber-50/80 via-white to-amber-50/30 border-amber-200/90 shadow-sm text-amber-950',
-      iconBox: 'bg-amber-100 text-amber-800 border border-amber-200/60 shadow-2xs',
-      badge: 'bg-amber-200/70 text-amber-900 border-amber-300/80',
-      divider: 'border-amber-200/60',
+      container: 'bg-white border-border shadow-xs text-graphite-950',
+      iconBox: 'bg-graphite-100 text-graphite-900 border border-border/80 shadow-2xs',
+      badge: 'bg-graphite-100 text-graphite-800 border-graphite-200/80',
+      divider: 'border-border/60',
       DefaultIcon: ShieldAlert
     },
     info: {

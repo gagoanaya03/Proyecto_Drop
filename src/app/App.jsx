@@ -25,7 +25,6 @@ import {
 } from '../modules/size-engine/services/codeGenerator.js';
 import { db } from '../database/db';
 import { Button } from '../components/ui/Button';
-import { EmptyState } from '../components/ui/EmptyState';
 import { 
   saveActiveSessionBackup, 
   getActiveSessionBackup, 
@@ -33,7 +32,7 @@ import {
   restoreWorkbookFromBackup 
 } from '../modules/backup/services/backupService.js';
 import { SessionBackupBanner } from '../modules/backup/components/SessionBackupBanner.jsx';
-import { FilePlus2, Upload } from 'lucide-react';
+import { FilePlus2, Upload, FileSpreadsheet } from 'lucide-react';
 
 const STORAGE_KEY_COLUMNS = 'inventory_generator_visible_columns_v1';
 
@@ -702,41 +701,27 @@ function InventoryApp() {
 
               {!diagnostic ? (
                 <div className="flex-1 flex flex-col items-center justify-center p-8 text-center animate-fade-in overflow-y-auto">
-                  {/* Banner de Copia de Seguridad Local si existe */}
-                  {activeBackup && (
-                    <SessionBackupBanner
-                      backup={activeBackup}
-                      onRestore={handleRestoreBackup}
-                      onDiscard={handleClearBackup}
-                      isRestoring={isRestoringBackup}
-                    />
+                  {/* Banner de Copia de Seguridad Local si existe (sin duplicar botones abajo) */}
+                  {activeBackup ? (
+                    <div className="w-full max-w-xl mx-auto my-auto animate-fade-in-up">
+                      <SessionBackupBanner
+                        backup={activeBackup}
+                        onRestore={handleRestoreBackup}
+                        onDiscard={handleClearBackup}
+                        isRestoring={isRestoringBackup}
+                      />
+                    </div>
+                  ) : (
+                    <div className="text-center max-w-sm mx-auto my-auto text-neutralText-muted animate-fade-in select-none">
+                      <div className="w-12 h-12 rounded-2xl bg-graphite-100/80 border border-border/80 flex items-center justify-center mx-auto mb-3 text-graphite-500 shadow-2xs">
+                        <FileSpreadsheet className="w-6 h-6" />
+                      </div>
+                      <p className="text-xs font-semibold text-graphite-800">Espacio de Inventario Listo</p>
+                      <p className="text-[11px] text-neutralText-secondary mt-1 leading-relaxed">
+                        Utiliza las opciones superiores en la barra de herramientas para cargar tu archivo Excel o empezar con 1 fila base.
+                      </p>
+                    </div>
                   )}
-
-                  <EmptyState
-                    badgeText="18"
-                    title="Carga o Inicializa tu Plantilla de Inventario"
-                    description="Soporta plantillas con datos previos, archivos con 1 sola fila modelo o plantillas en blanco. Valida automáticamente las 18 columnas oficiales de catálogo."
-                    actions={
-                      <>
-                        <Button
-                          variant="secondary"
-                          size="md"
-                          icon={FilePlus2}
-                          onClick={handleStartWithSingleRow}
-                        >
-                          Empezar con 1 Fila Modelo
-                        </Button>
-                        <Button
-                          variant="primary"
-                          size="md"
-                          icon={Upload}
-                          onClick={() => document.getElementById('toolbar-file-input')?.click()}
-                        >
-                          Cargar mi Archivo Excel (.xlsx)
-                        </Button>
-                      </>
-                    }
-                  />
                 </div>
               ) : (
                 <DataTable

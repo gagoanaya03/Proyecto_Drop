@@ -21,8 +21,8 @@ export function SessionBackupBanner({
 
   return (
     <Banner
-      variant="warning"
-      icon={ShieldAlert}
+      variant="neutral"
+      icon={RotateCcw}
       title="Copia de Seguridad de Sesión Detectada"
       badgeText={`${backup.rowCount || 0} registros`}
       description="Al refrescar la pantalla el espacio se inició limpio, pero se conservó tu última sesión de trabajo como respaldo local en tu navegador."
@@ -38,7 +38,7 @@ export function SessionBackupBanner({
             {formattedDate}
           </span>
           <span>&bull;</span>
-          <span className="bg-amber-100/60 px-1.5 py-0.5 rounded text-amber-900">
+          <span className="bg-graphite-100/90 px-2 py-0.5 rounded text-graphite-700 font-mono">
             Memoria ocupada: {estimatedSize}
           </span>
         </>
