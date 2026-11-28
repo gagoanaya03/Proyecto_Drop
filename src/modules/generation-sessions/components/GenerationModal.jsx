@@ -15,11 +15,8 @@ import {
   CheckCircle2, 
   Trash2, 
   RotateCcw, 
-  Layers, 
   Settings2, 
-  ArrowRight, 
-  Tag, 
-  AlertCircle 
+  ArrowRight 
 } from 'lucide-react';
 
 export function GenerationModal({
@@ -151,8 +148,6 @@ export function GenerationModal({
     onClose();
   };
 
-  const hasBaseInfo = Boolean(effectiveCodigoFabrica || effectiveModeloBase);
-
   return (
     <Modal
       isOpen={isOpen}
@@ -179,250 +174,136 @@ export function GenerationModal({
         </>
       }
     >
-      <div className="space-y-4 animate-fade-in text-xs">
-        {/* Grilla Superior de 2 Columnas para Máxima Eficiencia de Espacio */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
-          {/* Columna Izquierda: Información del Producto Base (5 columnas) */}
-          <div className="lg:col-span-5 bg-surface-subtle border border-border/80 rounded-xl p-3.5 flex flex-col justify-between space-y-3">
-            <div>
-              <div className="flex items-center justify-between gap-2 pb-2 border-b border-border/60">
-                <div className="flex items-center gap-1.5 text-graphite-900 font-semibold text-xs">
-                  <Tag className="w-3.5 h-3.5 text-graphite-600" />
-                  <span>Producto Base</span>
-                </div>
-                <span className="font-mono text-[11px] font-semibold px-2 py-0.5 rounded bg-surface border border-border text-graphite-800 shadow-2xs">
-                  {modelRow.Codigo || 'P00001'}
-                </span>
-              </div>
-
-              {/* Título Principal o Inputs de Asignación */}
-              <div className="mt-2.5">
-                {hasBaseInfo ? (
-                  <div>
-                    <h4 className="font-bold text-graphite-950 text-sm leading-snug">
-                      {effectiveCodigoFabrica ? `${effectiveCodigoFabrica} — ` : ''}
-                      {effectiveModeloBase || 'Sin modelo base'}
-                    </h4>
-                    <p className="text-[11px] text-neutralText-secondary font-mono mt-0.5 truncate">
-                      {modelRow.Descripcion || 'Fila sin descripción previa'}
-                    </p>
-                  </div>
-                ) : (
-                  <div className="p-2.5 bg-amber-50/80 border border-amber-200/80 rounded-lg space-y-1">
-                    <div className="flex items-center gap-1.5 text-amber-800 font-semibold text-[11px]">
-                      <AlertCircle className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                      <span>Fila base sin código ni modelo</span>
-                    </div>
-                    <p className="text-[10px] text-amber-700">
-                      Puedes ingresar el código de fábrica y modelo para generar la descripción automáticamente.
-                    </p>
-                  </div>
-                )}
-              </div>
-
-              {/* Inputs Rápidos para Código de Fábrica y Modelo Base si se desea ajustar */}
-              <div className="grid grid-cols-2 gap-2 mt-2.5">
-                <div>
-                  <label className="text-[10px] font-semibold text-neutralText-muted uppercase tracking-wider block mb-1">
-                    Cód. Fábrica
-                  </label>
-                  <input
-                    type="text"
-                    value={customCodigoFabrica}
-                    onChange={(e) => setCustomCodigoFabrica(e.target.value)}
-                    placeholder="Ej. HQ6999 600"
-                    className="w-full px-2.5 py-1.5 text-xs bg-surface border border-border rounded-lg font-mono text-graphite-900 focus:outline-none focus:border-graphite-900 transition-colors"
-                  />
-                </div>
-                <div>
-                  <label className="text-[10px] font-semibold text-neutralText-muted uppercase tracking-wider block mb-1">
-                    Modelo Base
-                  </label>
-                  <input
-                    type="text"
-                    value={customModeloBase}
-                    onChange={(e) => setCustomModeloBase(e.target.value)}
-                    placeholder="Ej. AIR JORDAN LOW"
-                    className="w-full px-2.5 py-1.5 text-xs bg-surface border border-border rounded-lg text-graphite-900 focus:outline-none focus:border-graphite-900 transition-colors"
-                  />
-                </div>
-              </div>
-
-              {/* Badges de Atributos */}
-              <div className="flex flex-wrap items-center gap-1.5 mt-2.5 pt-2.5 border-t border-border/60 text-[11px]">
-                <span className="px-2 py-0.5 rounded-md bg-surface border border-border text-neutralText-secondary">
-                  Marca: <strong className="text-graphite-900">{modelRow.MarcaDescripcion || 'UNISEX'}</strong>
-                </span>
-                <span className="px-2 py-0.5 rounded-md bg-surface border border-border text-neutralText-secondary">
-                  Alm: <strong className="font-mono text-graphite-900">{modelRow.AlmacenCodigo || '0001'}</strong>
-                </span>
-                {parsedModel.talla ? (
-                  <span className="px-2 py-0.5 rounded-md bg-graphite-950 text-white font-mono font-bold shadow-2xs">
-                    Talla actual: {parsedModel.talla}
-                  </span>
-                ) : (
-                  <span className="px-2 py-0.5 rounded-md bg-neutralText-muted/15 text-neutralText-muted font-medium">
-                    Sin talla base
-                  </span>
-                )}
-              </div>
+      <div className="space-y-3.5 animate-fade-in text-xs">
+        {/* Apartado 1: Panel Unificado de Opciones y Edición */}
+        <div className="bg-surface border border-border/80 rounded-xl p-3.5 shadow-2xs space-y-3">
+          <div className="flex items-center justify-between pb-2 border-b border-border/60">
+            <div className="flex items-center gap-1.5 text-graphite-900 font-semibold text-xs">
+              <Settings2 className="w-3.5 h-3.5 text-graphite-600" />
+              <span>Opciones de Edición y Generación</span>
             </div>
-
-            {/* Secuencia Ya Registrada */}
-            <div className="pt-2 border-t border-border/60">
-              <div className="flex items-center justify-between text-[11px] mb-1.5">
-                <span className="font-medium text-neutralText-secondary">
-                  Tallas en inventario ({existingSizes.length}):
-                </span>
-              </div>
-              <div className="flex flex-wrap gap-1 max-h-14 overflow-y-auto pr-0.5">
-                {existingSizes.length === 0 ? (
-                  <span className="text-neutralText-muted italic text-[11px]">
-                    Ninguna otra talla registrada para este código
-                  </span>
-                ) : (
-                  existingSizes.map(s => (
-                    <span
-                      key={s}
-                      className="px-1.5 py-0.5 rounded bg-surface border border-border font-mono text-[10px] text-graphite-700 font-medium"
-                    >
-                      {s}
-                    </span>
-                  ))
-                )}
-              </div>
+            <div className="flex items-center gap-2 text-[11px] text-neutralText-secondary">
+              <span>Fila Base: <strong className="font-mono text-graphite-900">{modelRow.Codigo || 'P00001'}</strong></span>
+              <span>•</span>
+              <span>Marca: <strong className="text-graphite-900">{modelRow.MarcaDescripcion || 'UNISEX'}</strong></span>
+              {existingSizes.length > 0 && (
+                <>
+                  <span>•</span>
+                  <span>Tallas previas: <strong className="text-graphite-900 font-mono">{existingSizes.length}</strong></span>
+                </>
+              )}
             </div>
           </div>
 
-          {/* Columna Derecha: Parámetros de Generación (7 columnas) */}
-          <div className="lg:col-span-7 bg-surface border border-border/80 rounded-xl p-3.5 space-y-3 flex flex-col justify-between shadow-2xs">
-            <div>
-              <div className="flex items-center justify-between pb-2 border-b border-border/60">
-                <div className="flex items-center gap-1.5 text-graphite-900 font-semibold text-xs">
-                  <Settings2 className="w-3.5 h-3.5 text-graphite-600" />
-                  <span>Configuración de Generación</span>
-                </div>
-                <span className="text-[11px] text-neutralText-secondary">
-                  Reglas de correlatividad oficial
-                </span>
-              </div>
+          {/* Grilla Principal de Campos Editables */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+            <Input
+              label="Cód. Fábrica (C)"
+              value={customCodigoFabrica}
+              onChange={(e) => setCustomCodigoFabrica(e.target.value)}
+              placeholder="Ej. HQ6999 600"
+              className="font-mono text-xs"
+            />
 
-              {/* Continuación hacia adelante (si el modelo tiene talla) */}
+            <Input
+              label="Modelo Base (Descripción)"
+              value={customModeloBase}
+              onChange={(e) => setCustomModeloBase(e.target.value)}
+              placeholder="Ej. AIR JORDAN LOW"
+              className="text-xs"
+            />
+
+            <Select
+              label="Perfil de Tallas"
+              value={profileKey}
+              onChange={(e) => setProfileKey(e.target.value)}
+              options={[
+                { value: 'DAMA', label: 'Dama (35.5 - 40)' },
+                { value: 'HOMBRE', label: 'Hombre (40 - 44)' },
+                { value: 'NINO', label: 'Niño / Kid (18.5 - 35)' },
+                { value: 'UNISEX', label: 'Unisex General (35.5 - 45)' },
+                { value: 'ADIDAS_ESCALA', label: 'Adidas (1/3, 2/3, 1/2)' },
+                { value: 'CUSTOM', label: 'Personalizado' },
+              ]}
+            />
+
+            <Select
+              label="Categoría Exportación (G)"
+              value={customCategoria || modelRow.CategoriaProductoDescripcion}
+              onChange={(e) => setCustomCategoria(e.target.value)}
+              options={CATEGORY_OPTIONS}
+            />
+          </div>
+
+          {/* Opciones Adicionales Inline */}
+          <div className="flex flex-wrap items-center justify-between gap-2.5 pt-1">
+            <div className="flex items-center gap-3 flex-wrap">
+              <label className="flex items-center gap-2 p-1.5 px-2.5 rounded-lg border border-border bg-surface-subtle cursor-pointer hover:border-graphite-400 transition-colors">
+                <input
+                  type="checkbox"
+                  checked={incrementAlmacen}
+                  onChange={(e) => setIncrementAlmacen(e.target.checked)}
+                  className="w-3.5 h-3.5 rounded border-border text-graphite-900 focus:ring-graphite-500 cursor-pointer"
+                />
+                <span className="text-[11px] text-graphite-800 font-medium">
+                  Almacén Secuencial Continuo
+                </span>
+              </label>
+
               {parsedModel.talla && (
-                <label className="mt-2.5 flex items-center justify-between p-2.5 rounded-lg bg-surface-subtle border border-border/80 cursor-pointer hover:border-graphite-400 transition-colors">
-                  <div className="flex items-center gap-2.5">
-                    <input
-                      type="checkbox"
-                      checked={continueFromCurrent}
-                      onChange={(e) => setContinueFromCurrent(e.target.checked)}
-                      className="w-4 h-4 rounded border-border text-graphite-900 focus:ring-graphite-500 cursor-pointer"
-                    />
-                    <div>
-                      <span className="font-semibold text-graphite-900 text-xs block">
-                        Continuar desde talla actual ({parsedModel.talla})
-                      </span>
-                      <span className="text-[10px] text-neutralText-secondary">
-                        Genera sólo números mayores sin repetir tallas existentes
-                      </span>
-                    </div>
-                  </div>
-                  <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-surface border border-border text-graphite-900">
-                    {continueFromCurrent ? `> ${parsedModel.talla}` : 'Completo'}
+                <label className="flex items-center gap-2 p-1.5 px-2.5 rounded-lg border border-border bg-surface-subtle cursor-pointer hover:border-graphite-400 transition-colors">
+                  <input
+                    type="checkbox"
+                    checked={continueFromCurrent}
+                    onChange={(e) => setContinueFromCurrent(e.target.checked)}
+                    className="w-3.5 h-3.5 rounded border-border text-graphite-900 focus:ring-graphite-500 cursor-pointer"
+                  />
+                  <span className="text-[11px] text-graphite-800 font-medium">
+                    Continuar desde talla actual ({parsedModel.talla})
                   </span>
                 </label>
               )}
-
-              {/* Controles de Selección */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-2.5">
-                <div>
-                  <Select
-                    label="Perfil de Tallas"
-                    value={profileKey}
-                    onChange={(e) => setProfileKey(e.target.value)}
-                    options={[
-                      { value: 'DAMA', label: 'Dama (35.5 - 40)' },
-                      { value: 'HOMBRE', label: 'Hombre (40 - 44)' },
-                      { value: 'NINO', label: 'Niño / Kid (18.5 - 35)' },
-                      { value: 'UNISEX', label: 'Unisex General (35.5 - 45)' },
-                      { value: 'ADIDAS_ESCALA', label: 'Adidas (1/3, 2/3, 1/2)' },
-                      { value: 'CUSTOM', label: 'Personalizado' },
-                    ]}
-                  />
-                </div>
-
-                <div>
-                  <Select
-                    label="Categoría Exportación"
-                    value={customCategoria || modelRow.CategoriaProductoDescripcion}
-                    onChange={(e) => setCustomCategoria(e.target.value)}
-                    options={CATEGORY_OPTIONS}
-                  />
-                </div>
-
-                <div className="flex flex-col justify-end">
-                  <label className="flex items-center gap-2 p-2 rounded-lg border border-border bg-surface-subtle/60 cursor-pointer hover:bg-surface-subtle transition-colors h-[38px]">
-                    <input
-                      type="checkbox"
-                      checked={incrementAlmacen}
-                      onChange={(e) => setIncrementAlmacen(e.target.checked)}
-                      className="w-3.5 h-3.5 rounded border-border text-graphite-900 focus:ring-graphite-500 cursor-pointer"
-                    />
-                    <span className="text-[11px] text-graphite-800 font-medium truncate" title="Almacén Secuencial Continuo">
-                      Almacén Secuencial
-                    </span>
-                  </label>
-                </div>
-              </div>
-
-              {/* Rango Personalizado */}
-              {profileKey === 'CUSTOM' && (
-                <div className="mt-2.5 p-2.5 bg-surface-subtle border border-border/80 rounded-lg grid grid-cols-3 gap-2 animate-fade-in">
-                  <Input
-                    label="Talla Inicial"
-                    value={customStart}
-                    onChange={(e) => setCustomStart(e.target.value)}
-                    placeholder="36"
-                  />
-                  <Input
-                    label="Talla Final"
-                    value={customEnd}
-                    onChange={(e) => setCustomEnd(e.target.value)}
-                    placeholder="42"
-                  />
-                  <Select
-                    label="Paso"
-                    value={customStep}
-                    onChange={(e) => setCustomStep(e.target.value)}
-                    options={[
-                      { value: '0.5', label: '0.5' },
-                      { value: '1', label: '1.0' },
-                    ]}
-                  />
-                </div>
-              )}
             </div>
 
-            {/* Micro Resumen del Lote Previsto */}
-            <div className="pt-2 border-t border-border/60 flex items-center justify-between text-[11px]">
-              <div className="flex items-center gap-2">
-                <Layers className="w-3.5 h-3.5 text-graphite-600" />
-                <span className="text-neutralText-secondary">Resultado previsto:</span>
-                <strong className="text-graphite-900 font-semibold font-mono">
-                  {preview.generatedRows.length} fila(s)
-                </strong>
+            {/* Rango previsto de códigos */}
+            {preview.generatedRows.length > 0 && (
+              <div className="flex items-center gap-1.5 font-mono text-[11px] text-neutralText-secondary bg-surface-subtle px-2.5 py-1 rounded-md border border-border">
+                <span>{preview.generatedRows[0].Codigo}</span>
+                <ArrowRight className="w-3 h-3 text-neutralText-muted" />
+                <span>{preview.generatedRows[preview.generatedRows.length - 1].Codigo}</span>
               </div>
-              {preview.generatedRows.length > 0 && (
-                <div className="flex items-center gap-1 font-mono text-[10px] text-graphite-700 bg-surface-subtle px-2 py-0.5 rounded border border-border">
-                  <span>{preview.generatedRows[0].Codigo}</span>
-                  <ArrowRight className="w-3 h-3 text-neutralText-muted" />
-                  <span>{preview.generatedRows[preview.generatedRows.length - 1].Codigo}</span>
-                </div>
-              )}
-            </div>
+            )}
           </div>
+
+          {/* Configuración Rango Personalizado si aplica */}
+          {profileKey === 'CUSTOM' && (
+            <div className="p-2.5 bg-surface-subtle border border-border/80 rounded-lg grid grid-cols-3 gap-2.5 animate-fade-in">
+              <Input
+                label="Talla Inicial"
+                value={customStart}
+                onChange={(e) => setCustomStart(e.target.value)}
+                placeholder="36"
+              />
+              <Input
+                label="Talla Final"
+                value={customEnd}
+                onChange={(e) => setCustomEnd(e.target.value)}
+                placeholder="42"
+              />
+              <Select
+                label="Paso"
+                value={customStep}
+                onChange={(e) => setCustomStep(e.target.value)}
+                options={[
+                  { value: '0.5', label: '0.5' },
+                  { value: '1', label: '1.0' },
+                ]}
+              />
+            </div>
+          )}
         </div>
 
-        {/* Sección Inferior: Resumen y Vista Previa de Filas a Insertar */}
+        {/* Apartado 2: Vista Previa de las Tallas que se van a Agregar */}
         <div className="space-y-2">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-3 py-2 rounded-lg bg-surface border border-border/80 shadow-2xs">
             <div className="flex items-center gap-2.5 flex-wrap">
@@ -458,25 +339,25 @@ export function GenerationModal({
             )}
           </div>
 
-          {/* Tabla de Vista Previa Compacta y Optimizada */}
+          {/* Tabla de Vista Previa con Espacio Amplio y Visibilidad Inmediata */}
           <div className="border border-border/80 rounded-xl overflow-hidden shadow-2xs bg-surface">
-            <div className="max-h-52 overflow-y-auto">
+            <div className="max-h-[360px] overflow-y-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead className="bg-surface-subtle border-b border-border text-neutralText-secondary sticky top-0 font-medium z-10">
                   <tr>
-                    <th className="py-2 px-3">Código (A)</th>
-                    <th className="py-2 px-3">Descripción Generada (D)</th>
-                    <th className="py-2 px-3">Fábrica (C)</th>
-                    <th className="py-2 px-3">Categoría (G)</th>
-                    <th className="py-2 px-3">Almacén (Q)</th>
-                    <th className="py-2 px-3 text-right">Talla</th>
-                    <th className="py-2 px-2.5 text-center w-12">Quitar</th>
+                    <th className="py-2.5 px-3">Código (A)</th>
+                    <th className="py-2.5 px-3">Descripción Generada (D)</th>
+                    <th className="py-2.5 px-3">Fábrica (C)</th>
+                    <th className="py-2.5 px-3">Categoría (G)</th>
+                    <th className="py-2.5 px-3">Almacén (Q)</th>
+                    <th className="py-2.5 px-3 text-right">Talla</th>
+                    <th className="py-2.5 px-2.5 text-center w-12">Quitar</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border/60 font-mono text-[11px] bg-surface">
                   {preview.generatedRows.length === 0 ? (
                     <tr>
-                      <td colSpan={7} className="py-8 text-center text-neutralText-muted">
+                      <td colSpan={7} className="py-10 text-center text-neutralText-muted">
                         No hay nuevas tallas para generar con los parámetros actuales.
                       </td>
                     </tr>
