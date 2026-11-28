@@ -12,8 +12,8 @@ export function SettingsView({
 }) {
   const backupSize = activeBackup
     ? formatBytes(
-        (activeBackup.workbookBuffer ? activeBackup.workbookBuffer.byteLength : 0) +
-        JSON.stringify(activeBackup.rows || []).length
+        (activeBackup.workbookBuffer ? (activeBackup.workbookBuffer.byteLength || activeBackup.workbookBuffer.length || 0) : 0) +
+        (activeBackup.rows ? JSON.stringify(activeBackup.rows).length : 0)
       )
     : '0 KB';
 

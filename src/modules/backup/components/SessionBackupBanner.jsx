@@ -11,11 +11,12 @@ export function SessionBackupBanner({
 }) {
   if (!backup) return null;
 
-  const formattedDate = new Date(backup.updatedAt).toLocaleString();
-  const estimatedSize = formatBytes(
-    (backup.workbookBuffer ? backup.workbookBuffer.byteLength : 0) +
-    JSON.stringify(backup.rows || []).length
-  );
+  const formattedDate = backup.updatedAt ? new Date(backup.updatedAt).toLocaleString() : 'Reciente';
+  const bufferLength = backup.workbookBuffer
+    ? (backup.workbookBuffer.byteLength || backup.workbookBuffer.length || 0)
+    : 0;
+  const rowsLength = backup.rows ? JSON.stringify(backup.rows).length : 0;
+  const estimatedSize = formatBytes(bufferLength + rowsLength);
 
   return (
     <div className="w-full max-w-2xl mx-auto mb-6 p-4.5 rounded-2xl bg-amber-50/70 border border-amber-200/90 shadow-sm animate-fade-in text-xs text-amber-950">

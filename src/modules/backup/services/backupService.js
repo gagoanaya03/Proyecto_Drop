@@ -109,9 +109,9 @@ export async function restoreWorkbookFromBackup(backup) {
  * Calcula un tamaño aproximado legible en KB o MB del espacio utilizado por la copia.
  */
 export function formatBytes(bytes) {
-  if (!bytes || bytes === 0) return '0 KB';
+  if (!bytes || typeof bytes !== 'number' || bytes <= 0 || isNaN(bytes)) return '0 KB';
   const k = 1024;
   const sizes = ['Bytes', 'KB', 'MB', 'GB'];
-  const i = Math.floor(Math.log(bytes) / Math.log(k));
+  const i = Math.min(Math.floor(Math.log(bytes) / Math.log(k)), sizes.length - 1);
   return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
 }
