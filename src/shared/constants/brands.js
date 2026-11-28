@@ -1,4 +1,5 @@
 export const BRAND_OPTIONS = [
+  { value: 'UNISEX', label: 'UNISEX' },
   { value: 'JORDAN', label: 'JORDAN' },
   { value: 'ADIDAS', label: 'ADIDAS' },
   { value: 'NIKE', label: 'NIKE' }

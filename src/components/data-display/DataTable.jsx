@@ -267,7 +267,7 @@ export function DataTable({
                         >
                           {col.key === 'MarcaDescripcion' ? (
                             <select
-                              value={String(val || 'JORDAN').toUpperCase()}
+                              value={String(val || 'UNISEX').toUpperCase()}
                               onClick={(e) => e.stopPropagation()}
                               onChange={(e) => {
                                 e.stopPropagation();

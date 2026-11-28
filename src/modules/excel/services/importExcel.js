@@ -145,9 +145,9 @@ export async function createSingleRowWorkspace(initialRow = null) {
   const defaultRow = initialRow || {
     isNew: false,
     Codigo: 'P00001',
-    Descripcion: 'HQ6999 600 - AIR JORDAN LOW 38',
-    CodigoFabrica: 'HQ6999 600',
-    MarcaDescripcion: 'JORDAN',
+    Descripcion: '',
+    CodigoFabrica: '',
+    MarcaDescripcion: 'UNISEX',
     ClasificacionProductoServicioDescripcion: 'ZAPATILLAS',
     Activo: 'True',
     CategoriaProductoDescripcion: 'UNISEX',

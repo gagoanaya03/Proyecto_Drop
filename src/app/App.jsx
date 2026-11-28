@@ -32,7 +32,7 @@ import {
   restoreWorkbookFromBackup 
 } from '../modules/backup/services/backupService.js';
 import { SessionBackupBanner } from '../modules/backup/components/SessionBackupBanner.jsx';
-import { FilePlus2, Upload, FileSpreadsheet } from 'lucide-react';
+import { FileSpreadsheet } from 'lucide-react';
 
 const STORAGE_KEY_COLUMNS = 'inventory_generator_visible_columns_v1';
 
@@ -811,7 +811,7 @@ function InventoryApp() {
         isCreating={isCreatingRow}
         nextSuggestedCode={generateNextProductCodes(effectiveLastProductCode, 1)[0]}
         nextSuggestedAlmacen={generateNextAlmacenCodes(effectiveLastAlmacenCode, 1)[0]}
-        defaultBrand={selectedModelRow?.MarcaDescripcion || diagnostic?.detectedBrand || 'JORDAN'}
+        defaultBrand={selectedModelRow?.MarcaDescripcion || diagnostic?.detectedBrand || 'UNISEX'}
         defaultCategory={selectedModelRow?.CategoriaProductoDescripcion || 'UNISEX'}
       />
 

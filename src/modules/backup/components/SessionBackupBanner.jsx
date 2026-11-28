@@ -1,5 +1,5 @@
 import React from 'react';
-import { RotateCcw, Trash2, Clock, FileSpreadsheet, ShieldAlert } from 'lucide-react';
+import { RotateCcw, Trash2, Clock, FileSpreadsheet } from 'lucide-react';
 import { Button } from '../../../components/ui/Button';
 import { Banner } from '../../../components/ui/Banner';
 import { formatBytes } from '../services/backupService.js';
