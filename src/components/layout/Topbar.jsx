@@ -1,15 +1,12 @@
 import React from 'react';
-import { Download, FileSpreadsheet, CheckCircle2, Eraser } from 'lucide-react';
+import { Download, FileSpreadsheet, CheckCircle2 } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { cn } from '../../shared/utils/classNames';
 
 export function Topbar({
   onExport,
-  onClearAll,
   isExporting,
-  isClearing = false,
   hasTemplate,
-  hasData = false,
   isSidebarCollapsed,
   saveStatus = null
 }) {
@@ -49,19 +46,6 @@ export function Topbar({
             <span>Guardado</span>
           </div>
         )}
-
-        {/* Botón Limpiar: Limpia el espacio de trabajo activo de forma inmediata */}
-        <Button
-          variant="outline"
-          size="sm"
-          icon={Eraser}
-          onClick={onClearAll}
-          disabled={(!hasTemplate && !hasData) || isClearing}
-          className="text-graphite-700 hover:text-red-700 hover:bg-red-50/80 hover:border-red-200/90 transition-all mr-2.5"
-          title="Limpiar todo el espacio de trabajo actual sin afectar tus reglas guardadas"
-        >
-          {isClearing ? 'Limpiando...' : 'Limpiar'}
-        </Button>
 
         <Button
           variant="primary"

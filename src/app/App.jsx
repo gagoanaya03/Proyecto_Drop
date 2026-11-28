@@ -636,23 +636,6 @@ function InventoryApp() {
     });
   }
 
-  const [isClearing, setIsClearing] = useState(false);
-
-  // Limpiar todo el trabajo activo de forma inmediata y directa (sin modal)
-  async function handleClearAll() {
-    setIsClearing(true);
-    setWorkbook(null);
-    setRows([]);
-    setDiagnostic(null);
-    setSelectedModelRow(null);
-    setHistoryBatches([]);
-    setActiveBackup(null);
-    await clearActiveSessionBackup();
-    setTimeout(() => {
-      setIsClearing(false);
-    }, 250);
-  }
-
   function handleClearSession() {
     setConfirmDialog({
       isOpen: true,
@@ -679,11 +662,8 @@ function InventoryApp() {
     <div className="h-screen w-screen overflow-hidden flex flex-col bg-background text-neutralText-primary select-none">
       <Topbar
         onExport={handleExport}
-        onClearAll={handleClearAll}
         isExporting={isExporting}
-        isClearing={isClearing}
         hasTemplate={!!diagnostic}
-        hasData={rows.length > 0}
         isSidebarCollapsed={isSidebarCollapsed}
         saveStatus={saveStatus}
       />
@@ -698,7 +678,7 @@ function InventoryApp() {
           onToggleCollapse={handleToggleSidebar}
         />
 
-        <main className={`flex-1 flex flex-col min-w-0 overflow-hidden bg-background transition-all duration-300 ${isClearing ? 'opacity-30 scale-[0.99] pointer-events-none' : ''}`}>
+        <main className="flex-1 flex flex-col min-w-0 overflow-hidden bg-background">
           {activeTab === 'inventory' && (
             <>
               <InventoryToolbar
