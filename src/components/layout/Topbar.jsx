@@ -1,5 +1,5 @@
 import React from 'react';
-import { Download, FileSpreadsheet } from 'lucide-react';
+import { Download, FileSpreadsheet, CheckCircle2 } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { cn } from '../../shared/utils/classNames';
 
@@ -7,7 +7,8 @@ export function Topbar({
   onExport,
   isExporting,
   hasTemplate,
-  isSidebarCollapsed
+  isSidebarCollapsed,
+  saveStatus = null
 }) {
   return (
     <header className="h-14 bg-surface border-b border-border/80 flex items-center justify-between sticky top-0 z-20 shadow-2xs select-none">
@@ -32,6 +33,20 @@ export function Topbar({
 
       {/* Acciones principales a la derecha */}
       <div className="flex-1 h-full px-5 flex items-center justify-end">
+        {/* Indicador sutil de guardado automático (sin alertas intrusivas) */}
+        {saveStatus === 'saving' && (
+          <div className="flex items-center gap-1.5 text-xs text-graphite-600 mr-4 animate-fade-in font-medium select-none">
+            <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
+            <span>Guardando cambios...</span>
+          </div>
+        )}
+        {saveStatus === 'saved' && (
+          <div className="flex items-center gap-1.5 text-xs text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2.5 py-1 rounded-full mr-4 animate-fade-in font-medium select-none shadow-2xs">
+            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+            <span>Guardado</span>
+          </div>
+        )}
+
         <Button
           variant="primary"
           size="sm"

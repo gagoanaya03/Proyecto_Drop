@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { Topbar } from '../components/layout/Topbar';
 import { Sidebar } from '../components/layout/Sidebar';
 import { DataTable } from '../components/data-display/DataTable';
@@ -6,12 +6,14 @@ import { InventoryToolbar } from '../modules/inventory/components/InventoryToolb
 import { GenerationModal } from '../modules/generation-sessions/components/GenerationModal';
 import { SingleSizeModal } from '../modules/generation-sessions/components/SingleSizeModal';
 import { RowEditorModal } from '../modules/inventory/components/RowEditorModal';
+import { ColumnVisibilityModal } from '../modules/inventory/components/ColumnVisibilityModal';
 import { DiagnosticsView } from '../modules/templates/components/DiagnosticsView';
 import { HistoryView } from '../modules/history/components/HistoryView';
 import { RulesView } from '../modules/intelligence/components/RulesView';
 import { SettingsView } from '../modules/settings/components/SettingsView';
 import { ToastProvider, useToast } from '../components/ui/Toast';
 import { ConfirmDialog } from '../components/ui/ConfirmDialog';
+import { EXCEL_COLUMNS } from '../shared/constants/excelColumns.js';
 import { importExcelFile, createSingleRowWorkspace } from '../modules/excel/services/importExcel.js';
 import { exportExcelWorkbook, triggerFileDownload } from '../modules/excel/services/exportExcel.js';
 import { 
@@ -23,6 +25,8 @@ import {
 } from '../modules/size-engine/services/codeGenerator.js';
 import { db } from '../database/db';
 import { FilePlus2, Upload, FileCheck2 } from 'lucide-react';
+
+const STORAGE_KEY_COLUMNS = 'inventory_generator_visible_columns_v1';
 
 function InventoryApp() {
   const { addToast } = useToast();
@@ -55,6 +59,38 @@ function InventoryApp() {
   const [filterText, setFilterText] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('ALL');
   const [brandFilter, setBrandFilter] = useState('ALL');
+
+  // Estado de visibilidad de columnas con persistencia en localStorage
+  const [visibleColumnKeys, setVisibleColumnKeys] = useState(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY_COLUMNS);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          const valid = parsed.filter(k => EXCEL_COLUMNS.some(c => c.key === k));
+          if (valid.length > 0) return valid;
+        }
+      }
+    } catch (e) {
+      console.warn('Error reading columns from localStorage', e);
+    }
+    return EXCEL_COLUMNS.map(c => c.key);
+  });
+
+  const [isColumnsModalOpen, setIsColumnsModalOpen] = useState(false);
+
+  const handleSaveVisibleColumns = (newKeys) => {
+    setVisibleColumnKeys(newKeys);
+    try {
+      localStorage.setItem(STORAGE_KEY_COLUMNS, JSON.stringify(newKeys));
+    } catch (e) {
+      console.warn('Error saving columns to localStorage', e);
+    }
+  };
+
+  // Estado sutil de guardado para ediciones directas (reemplaza alertas invasivas)
+  const [saveStatus, setSaveStatus] = useState(null);
+  const saveTimeoutRef = useRef(null);
 
   // Modales de Generación
   const [isGenerateModalOpen, setIsGenerateModalOpen] = useState(false);
@@ -302,11 +338,12 @@ function InventoryApp() {
       return r;
     }));
 
-    addToast({
-      type: 'info',
-      title: 'Celda Actualizada',
-      message: `Campo ${columnKey} actualizado a "${newValue}".`
-    });
+    // Feedback no intrusivo en Topbar (evita saturación y lag de 50 toasts en el DOM)
+    setSaveStatus('saved');
+    if (saveTimeoutRef.current) clearTimeout(saveTimeoutRef.current);
+    saveTimeoutRef.current = setTimeout(() => {
+      setSaveStatus(null);
+    }, 2000);
   }
 
   // Confirmar lote de tallas generado
@@ -545,6 +582,7 @@ function InventoryApp() {
         isExporting={isExporting}
         hasTemplate={!!diagnostic}
         isSidebarCollapsed={isSidebarCollapsed}
+        saveStatus={saveStatus}
       />
 
       <div className="flex-1 flex overflow-hidden">
@@ -570,6 +608,8 @@ function InventoryApp() {
                 onCategoryFilterChange={setCategoryFilter}
                 onOpenGenerateModal={() => setIsGenerateModalOpen(true)}
                 onOpenSingleSizeModal={() => setIsSingleSizeModalOpen(true)}
+                onOpenColumnsModal={() => setIsColumnsModalOpen(true)}
+                visibleColumnsCount={visibleColumnKeys.length}
                 onUndoLastBatch={() => handleUndoLastBatch()}
                 canUndo={historyBatches.length > 0}
                 hasTemplate={!!diagnostic}
@@ -617,6 +657,7 @@ function InventoryApp() {
                   filterText={filterText}
                   brandFilter={brandFilter}
                   categoryFilter={categoryFilter}
+                  visibleColumnKeys={visibleColumnKeys}
                 />
               )}
             </>
@@ -698,6 +739,14 @@ function InventoryApp() {
         confirmText={confirmDialog.confirmText}
         variant={confirmDialog.variant}
         onConfirm={confirmDialog.onConfirm}
+      />
+
+      {/* Modal de Configuración de Columnas Visibles */}
+      <ColumnVisibilityModal
+        isOpen={isColumnsModalOpen}
+        onClose={() => setIsColumnsModalOpen(false)}
+        visibleColumns={visibleColumnKeys}
+        onSaveVisibleColumns={handleSaveVisibleColumns}
       />
     </div>
   );

@@ -40,10 +40,19 @@ export function DataTable({
   onStartWithSingleRow,
   filterText = '',
   brandFilter = 'ALL',
-  categoryFilter = 'ALL'
+  categoryFilter = 'ALL',
+  visibleColumnKeys = null
 }) {
   const [page, setPage] = useState(1);
   const pageSize = 50;
+
+  // Filtrar columnas visibles para la visualización en pantalla
+  const displayColumns = useMemo(() => {
+    if (!visibleColumnKeys || !Array.isArray(visibleColumnKeys) || visibleColumnKeys.length === 0) {
+      return EXCEL_COLUMNS;
+    }
+    return EXCEL_COLUMNS.filter(c => visibleColumnKeys.includes(c.key));
+  }, [visibleColumnKeys]);
 
   // Estado para edición en línea (celda activa: { rowIndex, columnKey })
   const [editingCell, setEditingCell] = useState(null);
@@ -103,7 +112,7 @@ export function DataTable({
               <th className="py-2.5 px-3 w-20 min-w-[80px] text-center border-r border-border bg-surface-subtle">
                 Acciones
               </th>
-              {EXCEL_COLUMNS.map(col => {
+              {displayColumns.map(col => {
                 const widthClass = getColumnWidthClass(col.key);
                 return (
                   <th
@@ -129,7 +138,7 @@ export function DataTable({
           <tbody className="divide-y divide-border">
             {rows.length === 0 ? (
               <tr>
-                <td colSpan={22} className="py-16 text-center text-neutralText-muted">
+                <td colSpan={3 + displayColumns.length} className="py-16 text-center text-neutralText-muted">
                   <div className="max-w-md mx-auto space-y-3 animate-fade-in">
                     <p className="text-sm font-semibold text-graphite-900">
                       Esta plantilla no contiene registros previos.
@@ -161,7 +170,7 @@ export function DataTable({
               </tr>
             ) : paginatedRows.length === 0 ? (
               <tr>
-                <td colSpan={22} className="py-12 text-center text-neutralText-muted">
+                <td colSpan={3 + displayColumns.length} className="py-12 text-center text-neutralText-muted">
                   No hay filas que coincidan con los filtros aplicados.
                 </td>
               </tr>
@@ -233,8 +242,8 @@ export function DataTable({
                       </div>
                     </td>
 
-                    {/* 18 Excel Columns */}
-                    {EXCEL_COLUMNS.map(col => {
+                    {/* Visible Excel Columns */}
+                    {displayColumns.map(col => {
                       const val = row[col.key];
                       const isEmpty = val === undefined || val === null || val === '';
                       const isEditingThisCell = editingCell && editingCell.rowIndex === rowNum && editingCell.columnKey === col.key;

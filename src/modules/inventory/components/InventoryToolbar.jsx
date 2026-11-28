@@ -7,7 +7,8 @@ import {
   Search, 
   Plus,
   FileCheck2,
-  FilePlus2
+  FilePlus2,
+  Columns3
 } from 'lucide-react';
 import { Button } from '../../../components/ui/Button';
 
@@ -22,6 +23,8 @@ export function InventoryToolbar({
   onCategoryFilterChange,
   onOpenGenerateModal,
   onOpenSingleSizeModal,
+  onOpenColumnsModal,
+  visibleColumnsCount,
   onUndoLastBatch,
   canUndo,
   hasTemplate,
@@ -90,6 +93,18 @@ export function InventoryToolbar({
               <option value="DAMA">DAMA</option>
               <option value="UNISEX">UNISEX</option>
             </select>
+
+            {/* Botón Columnas al costado de Todas las Categorías */}
+            <Button
+              variant="outline"
+              size="sm"
+              icon={Columns3}
+              onClick={onOpenColumnsModal}
+              title="Personalizar columnas visibles en la tabla (no afecta la exportación)"
+              className="text-xs"
+            >
+              Columnas {visibleColumnsCount !== undefined ? `(${visibleColumnsCount})` : ''}
+            </Button>
           </>
         )}
       </div>
