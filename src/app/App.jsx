@@ -99,6 +99,28 @@ function InventoryApp() {
   const [saveStatus, setSaveStatus] = useState(null);
   const saveTimeoutRef = useRef(null);
 
+  // Historial de lotes agregados
+  const [historyBatches, setHistoryBatches] = useState([]);
+  const [isExporting, setIsExporting] = useState(false);
+
+  // Modales de Generación
+  const [isGenerateModalOpen, setIsGenerateModalOpen] = useState(false);
+  const [isSingleSizeModalOpen, setIsSingleSizeModalOpen] = useState(false);
+
+  // Modal de Edición / Creación de Fila
+  const [isRowEditorOpen, setIsRowEditorOpen] = useState(false);
+  const [editingRowData, setEditingRowData] = useState(null);
+  const [isCreatingRow, setIsCreatingRow] = useState(false);
+
+  // Modal de Confirmación Estilizado
+  const [confirmDialog, setConfirmDialog] = useState({
+    isOpen: false,
+    title: '',
+    message: '',
+    confirmText: 'Confirmar',
+    onConfirm: () => {}
+  });
+
   // Copia de seguridad automática de sesión (IndexedDB)
   const [activeBackup, setActiveBackup] = useState(null);
   const [isRestoringBackup, setIsRestoringBackup] = useState(false);
@@ -179,28 +201,6 @@ function InventoryApp() {
       message: 'Se eliminó la copia de seguridad local.'
     });
   }
-
-  // Modales de Generación
-  const [isGenerateModalOpen, setIsGenerateModalOpen] = useState(false);
-  const [isSingleSizeModalOpen, setIsSingleSizeModalOpen] = useState(false);
-
-  // Modal de Edición / Creación de Fila
-  const [isRowEditorOpen, setIsRowEditorOpen] = useState(false);
-  const [editingRowData, setEditingRowData] = useState(null);
-  const [isCreatingRow, setIsCreatingRow] = useState(false);
-
-  // Modal de Confirmación Estilizado
-  const [confirmDialog, setConfirmDialog] = useState({
-    isOpen: false,
-    title: '',
-    message: '',
-    confirmText: 'Confirmar',
-    onConfirm: () => {}
-  });
-
-  // Historial de lotes agregados
-  const [historyBatches, setHistoryBatches] = useState([]);
-  const [isExporting, setIsExporting] = useState(false);
 
   // Filas nuevas agregadas en la sesión
   const newRows = useMemo(() => rows.filter(r => r.isNew), [rows]);
