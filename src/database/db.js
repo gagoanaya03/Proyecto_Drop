@@ -9,6 +9,9 @@ export class InventoryDatabase extends Dexie {
       decisionRules: '++id, ruleType, pattern, resolvedValue, createdAt',
       historyLog: '++id, action, timestamp, reverted'
     });
+    this.version(2).stores({
+      sessionBackup: 'key, updatedAt'
+    });
   }
 }
 

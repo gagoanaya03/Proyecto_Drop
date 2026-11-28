@@ -24,6 +24,13 @@ import {
   formatProductCode 
 } from '../modules/size-engine/services/codeGenerator.js';
 import { db } from '../database/db';
+import { 
+  saveActiveSessionBackup, 
+  getActiveSessionBackup, 
+  clearActiveSessionBackup, 
+  restoreWorkbookFromBackup 
+} from '../modules/backup/services/backupService.js';
+import { SessionBackupBanner } from '../modules/backup/components/SessionBackupBanner.jsx';
 import { FilePlus2, Upload } from 'lucide-react';
 
 const STORAGE_KEY_COLUMNS = 'inventory_generator_visible_columns_v1';
@@ -91,6 +98,87 @@ function InventoryApp() {
   // Estado sutil de guardado para ediciones directas (reemplaza alertas invasivas)
   const [saveStatus, setSaveStatus] = useState(null);
   const saveTimeoutRef = useRef(null);
+
+  // Copia de seguridad automática de sesión (IndexedDB)
+  const [activeBackup, setActiveBackup] = useState(null);
+  const [isRestoringBackup, setIsRestoringBackup] = useState(false);
+  const backupTimerRef = useRef(null);
+
+  // Al iniciar la aplicación, comprobar si existe una copia de seguridad previa
+  useEffect(() => {
+    async function checkSavedBackup() {
+      const backup = await getActiveSessionBackup();
+      if (backup && Array.isArray(backup.rows) && backup.rows.length > 0) {
+        setActiveBackup(backup);
+      }
+    }
+    checkSavedBackup();
+  }, []);
+
+  // Guardado automático en segundo plano con debounce para no saturar
+  useEffect(() => {
+    if (rows.length > 0 && diagnostic) {
+      if (backupTimerRef.current) clearTimeout(backupTimerRef.current);
+      backupTimerRef.current = setTimeout(async () => {
+        const saved = await saveActiveSessionBackup({
+          workbook,
+          rows,
+          diagnostic,
+          selectedModelRow,
+          historyBatches,
+          visibleColumnKeys
+        });
+        if (saved) {
+          setActiveBackup(saved);
+        }
+      }, 1000);
+    }
+    return () => {
+      if (backupTimerRef.current) clearTimeout(backupTimerRef.current);
+    };
+  }, [rows, workbook, diagnostic, selectedModelRow, historyBatches, visibleColumnKeys]);
+
+  // Restaurar sesión desde la copia de seguridad
+  async function handleRestoreBackup() {
+    if (!activeBackup) return;
+    try {
+      setIsRestoringBackup(true);
+      const wb = await restoreWorkbookFromBackup(activeBackup);
+      setWorkbook(wb);
+      setRows(activeBackup.rows || []);
+      setDiagnostic(activeBackup.diagnostic);
+      setSelectedModelRow(activeBackup.selectedModelRow || (activeBackup.rows.length > 0 ? activeBackup.rows[0] : null));
+      setHistoryBatches(activeBackup.historyBatches || []);
+      if (Array.isArray(activeBackup.visibleColumnKeys) && activeBackup.visibleColumnKeys.length > 0) {
+        setVisibleColumnKeys(activeBackup.visibleColumnKeys);
+      }
+      setActiveTab('inventory');
+      addToast({
+        type: 'success',
+        title: 'Sesión Restaurada',
+        message: `Se recuperaron ${activeBackup.rows.length} registros de "${activeBackup.filename}".`
+      });
+    } catch (err) {
+      addToast({
+        type: 'error',
+        title: 'Error al restaurar copia',
+        message: err.message
+      });
+    } finally {
+      setIsRestoringBackup(false);
+    }
+  }
+
+  // Eliminar copia de seguridad local para liberar memoria
+  async function handleClearBackup() {
+    await clearActiveSessionBackup();
+    setActiveBackup(null);
+    addToast({
+      type: 'info',
+      title: 'Memoria Liberada',
+      message: 'Se eliminó la copia de seguridad local.'
+    });
+  }
 
   // Modales de Generación
   const [isGenerateModalOpen, setIsGenerateModalOpen] = useState(false);
@@ -611,7 +699,17 @@ function InventoryApp() {
               />
 
               {!diagnostic ? (
-                <div className="flex-1 flex flex-col items-center justify-center p-8 text-center animate-fade-in">
+                <div className="flex-1 flex flex-col items-center justify-center p-8 text-center animate-fade-in overflow-y-auto">
+                  {/* Banner de Copia de Seguridad Local si existe */}
+                  {activeBackup && (
+                    <SessionBackupBanner
+                      backup={activeBackup}
+                      onRestore={handleRestoreBackup}
+                      onDiscard={handleClearBackup}
+                      isRestoring={isRestoringBackup}
+                    />
+                  )}
+
                   <div className="w-16 h-16 rounded-2xl bg-surface border border-border flex items-center justify-center text-graphite-700 shadow-xs mb-4">
                     <span className="text-2xl font-bold font-mono">18</span>
                   </div>
@@ -668,6 +766,9 @@ function InventoryApp() {
               <HistoryView
                 historyBatches={historyBatches}
                 onUndoBatch={handleUndoLastBatch}
+                activeBackup={activeBackup}
+                onRestoreBackup={!diagnostic && activeBackup ? handleRestoreBackup : null}
+                onClearBackup={activeBackup ? handleClearBackup : null}
               />
             </div>
           )}
@@ -683,6 +784,9 @@ function InventoryApp() {
               <SettingsView 
                 onClearSession={handleClearSession} 
                 onResetDatabase={handleResetDatabase}
+                activeBackup={activeBackup}
+                onRestoreBackup={!diagnostic && activeBackup ? handleRestoreBackup : null}
+                onClearBackup={activeBackup ? handleClearBackup : null}
               />
             </div>
           )}
