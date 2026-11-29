@@ -1,5 +1,15 @@
 import { EXCEL_COLUMNS, EXPECTED_SHEET_NAME } from '../../../shared/constants/excelColumns.js';
 
+function sanitizeMarca(marcaVal, desc = '') {
+  const m = String(marcaVal || '').trim().toUpperCase();
+  if (!m || m === 'UNISEX' || m === 'ADIDAS') {
+    const d = String(desc || '').toUpperCase();
+    if (d.includes('NIKE')) return 'NIKE';
+    return 'JORDAN';
+  }
+  return marcaVal;
+}
+
 /**
  * Servicio de exportación fiel.
  * Escribe las nuevas filas generadas directamente sobre la copia en memoria del Workbook original,
@@ -14,6 +24,18 @@ export async function exportExcelWorkbook(workbook, newRows = [], modelRowNumber
   }
   if (!worksheet) throw new Error('No se encontró ninguna hoja de trabajo válida para exportar.');
 
+  // Si la fila 2 de la plantilla es una fila inicial vacía (sin Descripción ni Cód. Fábrica)
+  // y existen nuevas filas generadas para exportar, retiramos la fila fantasma para proteger el ERP
+  if (worksheet.rowCount >= 2 && newRows.length > 0) {
+    const r2 = worksheet.getRow(2);
+    const r2Desc = String(r2.getCell(2).value || '').trim();
+    const r2Fab = String(r2.getCell(3).value || '').trim();
+    if (!r2Desc && !r2Fab) {
+      worksheet.spliceRows(2, 1);
+      startRowNumber = 2;
+    }
+  }
+
   // Sincronizar celdas de filas existentes que fueron editadas en la interfaz
   if (Array.isArray(allActiveRows) && allActiveRows.length > 0) {
     allActiveRows.forEach(rowObj => {
@@ -22,7 +44,9 @@ export async function exportExcelWorkbook(workbook, newRows = [], modelRowNumber
         EXCEL_COLUMNS.forEach((col, colIdx) => {
           const cell = row.getCell(colIdx + 1);
           const val = rowObj[col.key];
-          if (val === undefined || val === null || val === '') {
+          if (col.key === 'MarcaDescripcion') {
+            cell.value = sanitizeMarca(val, rowObj.Descripcion);
+          } else if (val === undefined || val === null || val === '') {
             cell.value = '';
           } else if (col.key === 'AlmacenCodigo') {
             cell.value = String(val);
@@ -72,8 +96,10 @@ export async function exportExcelWorkbook(workbook, newRows = [], modelRowNumber
 
       const val = rowObj[col.key];
 
-      // Asignar valor respetando vacíos
-      if (val === undefined || val === null || val === '') {
+      // Asignar valor respetando vacíos y asegurando Marca válida para el ERP
+      if (col.key === 'MarcaDescripcion') {
+        cell.value = sanitizeMarca(val, rowObj.Descripcion);
+      } else if (val === undefined || val === null || val === '') {
         cell.value = '';
       } else if (col.key === 'AlmacenCodigo') {
         // Preservar ceros iniciales como texto estricto

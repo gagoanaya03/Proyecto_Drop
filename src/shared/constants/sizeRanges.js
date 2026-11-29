@@ -59,90 +59,109 @@ export function isSizeEquivalentOrCovered(candidateSize, existingSizes = []) {
 /**
  * Catálogo de perfiles y secuencias reales de tallas
  * Actualizado según especificaciones exactas:
- * - Dama: 35.5, 36, 36.5, 37.5, 38, 38.5, 39, 40
- * - Hombre: 40, 40.5, 41, 42, 42.5, 43, 44, 44.5, 45
- * - Niño: 18.5, 19.5, 20, 22, 23.5, 25, 26, 27, 27.5, 28, 28.5, 29.5, 30, 31, 31.5, 32, 33, 33.5, 34, 35
+ * - Desde (35.5 - 40): 35.5, 36, 36.5, 37.5, 38, 38.5, 39, 40
+ * - (40 - 44): 40, 40.5, 41, 42, 42.5, 43, 44
+ * - Desde (18.5 hasta 27): 18.5, 19.5, 21, 22, 23.5, 25, 26, 27
+ * - Desde (27.5 hasta la 35): 27.5, 28, 28.5, 29.5, 30, 31, 31.5, 32, 33, 33.5, 34, 35
  */
 export const DEFAULT_SIZE_PROFILES = {
+  RANGE_35_5_40: {
+    id: 'RANGE_35_5_40',
+    name: 'Desde (35.5 - 40)',
+    categoryExport: 'DAMA',
+    sizes: ['35.5', '36', '36.5', '37.5', '38', '38.5', '39', '40']
+  },
+  RANGE_40_44: {
+    id: 'RANGE_40_44',
+    name: '(40 - 44)',
+    categoryExport: 'HOMBRE',
+    sizes: ['40', '40.5', '41', '42', '42.5', '43', '44']
+  },
+  RANGE_18_5_27: {
+    id: 'RANGE_18_5_27',
+    name: 'Desde (18.5 hasta 27)',
+    categoryExport: 'UNISEX',
+    sizes: ['18.5', '19.5', '21', '22', '23.5', '25', '26', '27']
+  },
+  RANGE_27_5_35: {
+    id: 'RANGE_27_5_35',
+    name: 'Desde (27.5 hasta la 35)',
+    categoryExport: 'UNISEX',
+    sizes: [
+      '27.5', '28', '28.5', '29.5', '30', '31', '31.5', '32',
+      '33', '33.5', '34', '35'
+    ]
+  },
+  // Aliases para retrocompatibilidad interna
   DAMA: {
-    id: 'DAMA',
-    name: 'Dama (35.5 - 40)',
+    id: 'RANGE_35_5_40',
+    name: 'Desde (35.5 - 40)',
     categoryExport: 'DAMA',
     sizes: ['35.5', '36', '36.5', '37.5', '38', '38.5', '39', '40']
   },
   HOMBRE: {
-    id: 'HOMBRE',
-    name: 'Hombre (40 - 44)',
+    id: 'RANGE_40_44',
+    name: '(40 - 44)',
     categoryExport: 'HOMBRE',
     sizes: ['40', '40.5', '41', '42', '42.5', '43', '44']
   },
   NINO: {
-    id: 'NINO',
-    name: 'Niño / Kid (18.5 - 35)',
+    id: 'RANGE_27_5_35',
+    name: 'Desde (27.5 hasta la 35)',
     categoryExport: 'UNISEX',
     sizes: [
-      '18.5', '19.5', '20', '22', '23.5', '25', '26', '27',
       '27.5', '28', '28.5', '29.5', '30', '31', '31.5', '32',
       '33', '33.5', '34', '35'
     ]
   },
   UNISEX: {
-    id: 'UNISEX',
-    name: 'Unisex General (35.5 - 45)',
+    id: 'RANGE_35_5_40',
+    name: 'Desde (35.5 - 40)',
     categoryExport: 'UNISEX',
-    sizes: [
-      '35.5', '36', '36.5', '37.5', '38', '38.5', '39', '40',
-      '40.5', '41', '42', '42.5', '43', '44', '44.5', '45'
-    ]
+    sizes: ['35.5', '36', '36.5', '37.5', '38', '38.5', '39', '40']
   },
-  // Perfiles retrocompatibles
   JORDAN_MUJER: {
-    id: 'JORDAN_MUJER',
-    name: 'Dama (35.5 - 40)',
+    id: 'RANGE_35_5_40',
+    name: 'Desde (35.5 - 40)',
     categoryExport: 'DAMA',
     sizes: ['35.5', '36', '36.5', '37.5', '38', '38.5', '39', '40']
   },
   JORDAN_HOMBRE: {
-    id: 'JORDAN_HOMBRE',
-    name: 'Hombre (40 - 44)',
+    id: 'RANGE_40_44',
+    name: '(40 - 44)',
     categoryExport: 'HOMBRE',
     sizes: ['40', '40.5', '41', '42', '42.5', '43', '44']
   },
   JORDAN_UNISEX: {
-    id: 'JORDAN_UNISEX',
-    name: 'Unisex General (35.5 - 45)',
+    id: 'RANGE_35_5_40',
+    name: 'Desde (35.5 - 40)',
     categoryExport: 'UNISEX',
-    sizes: [
-      '35.5', '36', '36.5', '37.5', '38', '38.5', '39', '40',
-      '40.5', '41', '42', '42.5', '43', '44', '44.5', '45'
-    ]
+    sizes: ['35.5', '36', '36.5', '37.5', '38', '38.5', '39', '40']
+  },
+  KIDS_19_27: {
+    id: 'RANGE_18_5_27',
+    name: 'Desde (18.5 hasta 27)',
+    categoryExport: 'UNISEX',
+    sizes: ['18.5', '19.5', '21', '22', '23.5', '25', '26', '27']
   },
   KIDS_27_35: {
-    id: 'KIDS_27_35',
-    name: 'Niño / Kid (18.5 - 35)',
+    id: 'RANGE_27_5_35',
+    name: 'Desde (27.5 hasta la 35)',
     categoryExport: 'UNISEX',
     sizes: [
-      '18.5', '19.5', '20', '22', '23.5', '25', '26', '27',
       '27.5', '28', '28.5', '29.5', '30', '31', '31.5', '32',
       '33', '33.5', '34', '35'
     ]
-  },
-  KIDS_19_27: {
-    id: 'KIDS_19_27',
-    name: 'Niño / Kid Pequeño (18.5 - 27)',
-    categoryExport: 'UNISEX',
-    sizes: ['18.5', '19.5', '20', '22', '23.5', '25', '26', '27']
-  },
-  ADIDAS_ESCALA: {
-    id: 'ADIDAS_ESCALA',
-    name: 'Adidas Escala Oficial (con 1/3, 2/3, 1/2)',
-    categoryExport: 'UNISEX',
-    sizes: [
-      '35 1/2', '36', '36 2/3', '37 1/3', '38', '38 2/3', '39 1/3',
-      '40', '40 2/3', '41 1/3', '42', '42 2/3', '43 1/3', '44', '44 2/3'
-    ]
   }
 };
+
+export const SIZE_PROFILE_OPTIONS = [
+  { value: 'RANGE_35_5_40', label: 'Desde (35.5 - 40)' },
+  { value: 'RANGE_40_44', label: '(40 - 44)' },
+  { value: 'RANGE_18_5_27', label: 'Desde (18.5 hasta 27)' },
+  { value: 'RANGE_27_5_35', label: 'Desde (27.5 hasta la 35)' },
+  { value: 'CUSTOM', label: 'Personalizado' }
+];
 
 /**
  * Genera una secuencia de tallas dados un inicio, fin e incremento.

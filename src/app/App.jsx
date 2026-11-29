@@ -446,7 +446,10 @@ function InventoryApp() {
       createdRows: generated
     };
 
-    setRows(prev => [...prev, ...generated]);
+    setRows(prev => {
+      const cleanPrev = prev.filter(r => (r.Descripcion && r.Descripcion.trim()) || (r.CodigoFabrica && r.CodigoFabrica.trim()));
+      return [...cleanPrev, ...generated];
+    });
     setHistoryBatches(prev => [batchInfo, ...prev]);
 
     if (diagnostic) {
@@ -489,7 +492,10 @@ function InventoryApp() {
       createdRows: generated
     };
 
-    setRows(prev => [...prev, ...generated]);
+    setRows(prev => {
+      const cleanPrev = prev.filter(r => (r.Descripcion && r.Descripcion.trim()) || (r.CodigoFabrica && r.CodigoFabrica.trim()));
+      return [...cleanPrev, ...generated];
+    });
     setHistoryBatches(prev => [batchInfo, ...prev]);
 
     if (diagnostic) {
@@ -595,12 +601,13 @@ function InventoryApp() {
     try {
       setIsExporting(true);
       const modelRowNumber = selectedModelRow?._rowNumber || 2;
+      const validRows = rows.filter(r => (r.Descripcion && r.Descripcion.trim()) || (r.CodigoFabrica && r.CodigoFabrica.trim()));
       const buffer = await exportExcelWorkbook(
         workbook,
         newRows,
         modelRowNumber,
         diagnostic?.lastDataRowNumber ? diagnostic.lastDataRowNumber + 1 : null,
-        rows
+        validRows
       );
 
       const timestamp = new Date().toISOString().slice(0, 10);
@@ -610,7 +617,7 @@ function InventoryApp() {
       addToast({
         type: 'success',
         title: 'Descarga Completada',
-        message: `Archivo "${exportName}" generado fielmente con ${rows.length} registros.`
+        message: `Archivo "${exportName}" generado fielmente con ${validRows.length} registros.`
       });
     } catch (err) {
       addToast({
@@ -811,7 +818,7 @@ function InventoryApp() {
         isCreating={isCreatingRow}
         nextSuggestedCode={generateNextProductCodes(effectiveLastProductCode, 1)[0]}
         nextSuggestedAlmacen={generateNextAlmacenCodes(effectiveLastAlmacenCode, 1)[0]}
-        defaultBrand={selectedModelRow?.MarcaDescripcion || diagnostic?.detectedBrand || 'UNISEX'}
+        defaultBrand={selectedModelRow?.MarcaDescripcion || diagnostic?.detectedBrand || 'JORDAN'}
         defaultCategory={selectedModelRow?.CategoriaProductoDescripcion || 'UNISEX'}
       />
 

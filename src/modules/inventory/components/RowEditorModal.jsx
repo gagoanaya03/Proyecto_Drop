@@ -31,7 +31,7 @@ export function RowEditorModal({
           Codigo: nextSuggestedCode,
           Descripcion: '',
           CodigoFabrica: '',
-          MarcaDescripcion: defaultBrand || 'UNISEX',
+          MarcaDescripcion: defaultBrand || 'JORDAN',
           ClasificacionProductoServicioDescripcion: 'ZAPATILLAS',
           Activo: 'True',
           CategoriaProductoDescripcion: defaultCategory || 'UNISEX',
@@ -153,7 +153,7 @@ export function RowEditorModal({
             <div>
               <Select
                 label="Marca Comercial (D)"
-                value={formData.MarcaDescripcion || 'UNISEX'}
+                value={formData.MarcaDescripcion || 'JORDAN'}
                 onChange={(e) => handleChange('MarcaDescripcion', e.target.value)}
                 options={BRAND_OPTIONS}
               />

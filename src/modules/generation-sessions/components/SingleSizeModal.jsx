@@ -191,7 +191,7 @@ export function SingleSizeModal({
           {/* Badges de Atributos */}
           <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-border/60 text-[11px]">
             <span className="px-2 py-0.5 rounded-md bg-surface border border-border/80 text-neutralText-secondary">
-              Marca: <strong className="text-graphite-900">{modelRow.MarcaDescripcion || 'UNISEX'}</strong>
+              Marca: <strong className="text-graphite-900">{modelRow.MarcaDescripcion || 'JORDAN'}</strong>
             </span>
             <span className="px-2 py-0.5 rounded-md bg-surface border border-border/80 text-neutralText-secondary">
               Categoría: <strong className="text-graphite-900">{modelRow.CategoriaProductoDescripcion || 'UNISEX'}</strong>

@@ -197,25 +197,27 @@ export function getNextSingleSize(existingSizes, stepOrContext = 0.5, categoryOr
       ? context.toUpperCase()
       : `${context.CategoriaProductoDescripcion || ''} ${context.Descripcion || ''} ${context.MarcaDescripcion || ''}`.toUpperCase();
 
-    if (str.includes('KID') || str.includes('NIÑO') || str.includes('NINO')) {
-      profileSizes = DEFAULT_SIZE_PROFILES.NINO.sizes;
-    } else if (str.includes('DAMA') || str.includes('MUJER')) {
-      profileSizes = DEFAULT_SIZE_PROFILES.DAMA.sizes;
+    if (str.includes('TDV') || str.includes('BEBE') || str.includes('INFANT')) {
+      profileSizes = DEFAULT_SIZE_PROFILES.RANGE_18_5_27.sizes;
+    } else if (str.includes('KID') || str.includes('NIÑO') || str.includes('NINO') || str.includes('PS') || str.includes('GS')) {
+      profileSizes = DEFAULT_SIZE_PROFILES.RANGE_27_5_35.sizes;
     } else if (str.includes('HOMBRE')) {
-      profileSizes = DEFAULT_SIZE_PROFILES.HOMBRE.sizes;
-    } else if (str.includes('ADIDAS')) {
-      profileSizes = DEFAULT_SIZE_PROFILES.ADIDAS_ESCALA.sizes;
+      profileSizes = DEFAULT_SIZE_PROFILES.RANGE_40_44.sizes;
+    } else if (str.includes('DAMA') || str.includes('MUJER')) {
+      profileSizes = DEFAULT_SIZE_PROFILES.RANGE_35_5_40.sizes;
     }
   }
 
   // Si no se identificó por contexto, buscar cuál de las secuencias estándar contiene la talla actual
   if (!profileSizes) {
-    if (DEFAULT_SIZE_PROFILES.NINO.sizes.includes(maxNorm)) {
-      profileSizes = DEFAULT_SIZE_PROFILES.NINO.sizes;
-    } else if (DEFAULT_SIZE_PROFILES.DAMA.sizes.includes(maxNorm)) {
-      profileSizes = DEFAULT_SIZE_PROFILES.DAMA.sizes;
-    } else if (DEFAULT_SIZE_PROFILES.HOMBRE.sizes.includes(maxNorm)) {
-      profileSizes = DEFAULT_SIZE_PROFILES.HOMBRE.sizes;
+    if (DEFAULT_SIZE_PROFILES.RANGE_18_5_27.sizes.includes(maxNorm)) {
+      profileSizes = DEFAULT_SIZE_PROFILES.RANGE_18_5_27.sizes;
+    } else if (DEFAULT_SIZE_PROFILES.RANGE_27_5_35.sizes.includes(maxNorm)) {
+      profileSizes = DEFAULT_SIZE_PROFILES.RANGE_27_5_35.sizes;
+    } else if (DEFAULT_SIZE_PROFILES.RANGE_35_5_40.sizes.includes(maxNorm)) {
+      profileSizes = DEFAULT_SIZE_PROFILES.RANGE_35_5_40.sizes;
+    } else if (DEFAULT_SIZE_PROFILES.RANGE_40_44.sizes.includes(maxNorm)) {
+      profileSizes = DEFAULT_SIZE_PROFILES.RANGE_40_44.sizes;
     }
   }
 

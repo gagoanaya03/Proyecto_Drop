@@ -3,7 +3,7 @@ import { Modal } from '../../../components/ui/Modal';
 import { Button } from '../../../components/ui/Button';
 import { Input } from '../../../components/ui/Input';
 import { Select } from '../../../components/ui/Select';
-import { DEFAULT_SIZE_PROFILES, generateSizeRange } from '../../../shared/constants/sizeRanges.js';
+import { DEFAULT_SIZE_PROFILES, SIZE_PROFILE_OPTIONS, generateSizeRange } from '../../../shared/constants/sizeRanges.js';
 import { CATEGORY_OPTIONS } from '../../../shared/constants/brands.js';
 import { 
   parseDescription, 
@@ -28,7 +28,7 @@ export function GenerationModal({
   lastAlmacenCode,
   onConfirmGenerate
 }) {
-  const [profileKey, setProfileKey] = useState('UNISEX');
+  const [profileKey, setProfileKey] = useState('RANGE_35_5_40');
   const [continueFromCurrent, setContinueFromCurrent] = useState(true);
   const [customStart, setCustomStart] = useState('35');
   const [customEnd, setCustomEnd] = useState('42');
@@ -49,19 +49,23 @@ export function GenerationModal({
   useEffect(() => {
     if (modelRow && isOpen) {
       const descUpper = (modelRow.Descripcion || '').toUpperCase();
-      const brandUpper = (modelRow.MarcaDescripcion || '').toUpperCase();
       const catUpper = (modelRow.CategoriaProductoDescripcion || '').toUpperCase();
+      const numTalla = parseFloat(parsedModel.talla ? String(parsedModel.talla).replace(',', '.') : '0');
 
-      if (brandUpper.includes('ADIDAS')) {
-        setProfileKey('ADIDAS_ESCALA');
-      } else if (descUpper.includes('KID') || descUpper.includes('NIÑO') || catUpper.includes('KID') || catUpper.includes('NIÑO')) {
-        setProfileKey('NINO');
-      } else if (catUpper === 'DAMA' || catUpper === 'MUJER') {
-        setProfileKey('DAMA');
-      } else if (catUpper === 'HOMBRE') {
-        setProfileKey('HOMBRE');
+      if (numTalla >= 18.5 && numTalla <= 27) {
+        setProfileKey('RANGE_18_5_27');
+      } else if (numTalla >= 27.5 && numTalla <= 35) {
+        setProfileKey('RANGE_27_5_35');
+      } else if (catUpper === 'HOMBRE' || numTalla > 40) {
+        setProfileKey('RANGE_40_44');
+      } else if (catUpper === 'DAMA' || (numTalla >= 35.5 && numTalla <= 40)) {
+        setProfileKey('RANGE_35_5_40');
+      } else if (descUpper.includes('TDV') || descUpper.includes('BEBE') || descUpper.includes('INFANT')) {
+        setProfileKey('RANGE_18_5_27');
+      } else if (descUpper.includes('KID') || descUpper.includes('NIÑO') || descUpper.includes('NINO') || descUpper.includes('PS') || descUpper.includes('GS')) {
+        setProfileKey('RANGE_27_5_35');
       } else {
-        setProfileKey('UNISEX');
+        setProfileKey('RANGE_35_5_40');
       }
 
       setContinueFromCurrent(Boolean(parsedModel.talla));
@@ -185,7 +189,7 @@ export function GenerationModal({
             <div className="flex items-center gap-2 text-[11px] text-neutralText-secondary">
               <span>Fila Base: <strong className="font-mono text-graphite-900">{modelRow.Codigo || 'P00001'}</strong></span>
               <span>•</span>
-              <span>Marca: <strong className="text-graphite-900">{modelRow.MarcaDescripcion || 'UNISEX'}</strong></span>
+              <span>Marca: <strong className="text-graphite-900">{modelRow.MarcaDescripcion || 'JORDAN'}</strong></span>
               {existingSizes.length > 0 && (
                 <>
                   <span>•</span>
@@ -216,15 +220,15 @@ export function GenerationModal({
             <Select
               label="Perfil de Tallas"
               value={profileKey}
-              onChange={(e) => setProfileKey(e.target.value)}
-              options={[
-                { value: 'DAMA', label: 'Dama (35.5 - 40)' },
-                { value: 'HOMBRE', label: 'Hombre (40 - 44)' },
-                { value: 'NINO', label: 'Niño / Kid (18.5 - 35)' },
-                { value: 'UNISEX', label: 'Unisex General (35.5 - 45)' },
-                { value: 'ADIDAS_ESCALA', label: 'Adidas (1/3, 2/3, 1/2)' },
-                { value: 'CUSTOM', label: 'Personalizado' },
-              ]}
+              onChange={(e) => {
+                const newKey = e.target.value;
+                setProfileKey(newKey);
+                const prof = DEFAULT_SIZE_PROFILES[newKey];
+                if (prof?.categoryExport) {
+                  setCustomCategoria(prof.categoryExport);
+                }
+              }}
+              options={SIZE_PROFILE_OPTIONS}
             />
 
             <Select

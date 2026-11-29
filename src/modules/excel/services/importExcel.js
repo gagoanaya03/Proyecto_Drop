@@ -147,7 +147,7 @@ export async function createSingleRowWorkspace(initialRow = null) {
     Codigo: 'P00001',
     Descripcion: '',
     CodigoFabrica: '',
-    MarcaDescripcion: 'UNISEX',
+    MarcaDescripcion: 'JORDAN',
     ClasificacionProductoServicioDescripcion: 'ZAPATILLAS',
     Activo: 'True',
     CategoriaProductoDescripcion: 'UNISEX',
